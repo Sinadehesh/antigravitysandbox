@@ -1,0 +1,43 @@
+name: Marketing Autopilot
+
+on:
+  schedule:
+    # Runs automatically every day at 14:00 UTC (9am EST / 10am EDT)
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview post without sending to webhook'
+        required: false
+        default: 'true'
+      day:
+        description: 'Optional calendar day override (1-30)'
+        required: false
+        default: ''
+
+jobs:
+  dispatch-daily-post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Dispatch scheduled marketing post
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
+          LAUNCH_START_DATE: ${{ vars.LAUNCH_START_DATE || '2026-12-20' }}
+        run: |
+          FLAGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            FLAGS="--dry-run"
+          fi
+          if [ -n "${{ github.event.inputs.day }}" ]; then
+            FLAGS="$FLAGS --day=${{ github.event.inputs.day }}"
+          fi
+          node marketing/autopilot.mjs $FLAGS

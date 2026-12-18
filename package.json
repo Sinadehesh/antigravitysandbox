@@ -1,0 +1,14 @@
+{
+  "name": "studiokit-business-in-a-box",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StudioKit — Local-first Freelance Proposal, Pricing & Invoice OS + Sales Website + Automated Marketing Engine",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build:bundle": "node scripts/build-bundle.mjs",
+    "marketing:dry-run": "node marketing/autopilot.mjs --dry-run --day=1",
+    "marketing:run": "node marketing/autopilot.mjs",
+    "leads:server": "node marketing/lead-server.mjs"
+  }
+}

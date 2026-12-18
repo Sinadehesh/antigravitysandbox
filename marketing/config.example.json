@@ -1,0 +1,11 @@
+{
+  "siteUrl": "https://studiokit.yourdomain.com",
+  "leadMagnetPath": "/lead-magnet.html",
+  "checkoutUrl": "https://yourstore.lemonsqueezy.com/checkout/buy/solo-license",
+  "launchStartDate": "2026-12-20",
+  "socialWebhookUrl": "",
+  "resend": {
+    "apiKey": "",
+    "fromEmail": "StudioKit <hello@yourdomain.com>"
+  }
+}

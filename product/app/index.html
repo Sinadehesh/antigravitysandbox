@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudioKit OS — Local-First Freelance Pricing, Proposal & Invoice Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar no-print">
+      <div class="brand">
+        <div class="brand-mark">SK</div>
+        <div>
+          <div class="brand-name">StudioKit OS</div>
+          <div class="brand-version">v1.0 • Local-First</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Workspace navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">◈</span> Studio Pulse
+        </button>
+        <button class="nav-item" data-view="pricing">
+          <span class="nav-icon">◎</span> Rate &amp; Tier Lab
+        </button>
+        <button class="nav-item" data-view="proposal">
+          <span class="nav-icon">▤</span> Proposal Studio
+        </button>
+        <button class="nav-item" data-view="invoice">
+          <span class="nav-icon">◫</span> Invoice Studio
+        </button>
+        <button class="nav-item" data-view="scope">
+          <span class="nav-icon">⛨</span> Scope Guard
+        </button>
+        <button class="nav-item" data-view="clients">
+          <span class="nav-icon">◉</span> Client Vault
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-pill">
+          <span class="dot-live"></span> Saved locally in browser
+        </div>
+        <div class="sidebar-actions">
+          <button id="btnThemeToggle" class="btn btn-ghost btn-sm" title="Switch Light/Dark Theme">
+            ◐ Theme
+          </button>
+          <button id="btnExportBackup" class="btn btn-ghost btn-sm" title="Export all data as JSON">
+            ↓ Backup
+          </button>
+          <label class="btn btn-ghost btn-sm" title="Import JSON backup">
+            ↑ Restore
+            <input type="file" id="inputImportBackup" accept="application/json" hidden />
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar no-print">
+        <div>
+          <h1 id="viewTitle">Studio Pulse</h1>
+          <p id="viewSubtitle" class="subtitle">Your freelance business metrics — private, offline-ready, zero subscriptions.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" data-jump="proposal">+ New Proposal</button>
+          <button class="btn btn-primary" data-jump="invoice">+ New Invoice</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Collected Revenue</span>
+            <strong class="kpi-value mono" id="kpiCollected">$0</strong>
+            <span class="kpi-meta" id="kpiPaidCount">0 paid invoices</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Outstanding Invoices</span>
+            <strong class="kpi-value mono" id="kpiOutstanding">$0</strong>
+            <span class="kpi-meta" id="kpiPendingCount">0 awaiting payment</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Recommended Rate</span>
+            <strong class="kpi-value mono" id="kpiRate">$125/hr</strong>
+            <span class="kpi-meta" id="kpiDayRate">$1,000 / day target</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Active Clients</span>
+            <strong class="kpi-value mono" id="kpiClients">0</strong>
+            <span class="kpi-meta" id="kpiProposalsCount">0 saved proposals</span>
+          </div>
+        </div>
+
+        <div class="dashboard-split">
+          <div class="card">
+            <div class="card-header">
+              <h2>Studio Identity (Auto-fills Proposals &amp; Invoices)</h2>
+            </div>
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Studio / Your Name</span>
+                <input type="text" id="studioName" placeholder="Northstar Design Studio" />
+              </label>
+              <label class="field">
+                <span>Tagline / Specialty</span>
+                <input type="text" id="studioTagline" placeholder="Product Design & Web Systems" />
+              </label>
+              <label class="field">
+                <span>Business Email</span>
+                <input type="email" id="studioEmail" placeholder="hello@northstar.studio" />
+              </label>
+              <label class="field">
+                <span>Website / Portfolio</span>
+                <input type="text" id="studioWebsite" placeholder="northstar.studio" />
+              </label>
+              <label class="field">
+                <span>Default Currency</span>
+                <select id="studioCurrency">
+                  <option value="$">USD ($)</option>
+                  <option value="€">EUR (€)</option>
+                  <option value="£">GBP (£)</option>
+                  <option value="C$">CAD (C$)</option>
+                  <option value="A$">AUD (A$)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Brand Accent Color</span>
+                <div class="color-row">
+                  <input type="color" id="studioAccent" value="#c88a2b" />
+                  <span id="studioAccentHex" class="mono">#c88a2b</span>
+                </div>
+              </label>
+            </div>
+            <div class="card-footer-inline">
+              <button id="btnSaveStudio" class="btn btn-primary">Save Studio Profile</button>
+              <span id="studioSaveMsg" class="toast-inline"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Invoices</h2>
+              <button class="btn btn-ghost btn-sm" data-jump="invoice">Manage All →</button>
+            </div>
+            <div id="dashInvoiceList" class="mini-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PRICING & RATE LAB -->
+      <section id="view-pricing" class="view">
+        <div class="split-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>1. True Freelance Rate Calculator</h2>
+              <p class="muted">Stop guessing hourly rates. Account for non-billable time, taxes, and real profit.</p>
+            </div>
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Annual Net Take-Home Goal</span>
+                <input type="number" id="rateNetGoal" min="10000" step="1000" value="110000" />
+              </label>
+              <label class="field">
+                <span>Monthly Business Expenses</span>
+                <input type="number" id="rateMonthlyExp" min="0" step="50" value="650" />
+              </label>
+              <label class="field">
+                <span>Tax Reserve (%)</span>
+                <input type="number" id="rateTaxPct" min="0" max="60" value="28" />
+              </label>
+              <label class="field">
+                <span>Profit / Growth Margin (%)</span>
+                <input type="number" id="rateMarginPct" min="0" max="50" value="15" />
+              </label>
+              <label class="field">
+                <span>Working Weeks / Year</span>
+                <input type="number" id="rateWeeks" min="10" max="52" value="46" />
+              </label>
+              <label class="field">
+                <span>Billable Hours / Week</span>
+                <input type="number" id="rateBillableHrs" min="5" max="50" value="24" />
+              </label>
+            </div>
+
+            <div class="rate-results-box">
+              <div class="rate-stat">
+                <span>Minimum Viable Hourly</span>
+                <strong class="mono" id="outHourlyRate">$0/hr</strong>
+              </div>
+              <div class="rate-stat">
+                <span>Recommended Day Rate (7h)</span>
+                <strong class="mono" id="outDayRate">$0/day</strong>
+              </div>
+              <div class="rate-stat">
+                <span>Monthly Gross Target</span>
+                <strong class="mono" id="outMonthlyGross">$0/mo</strong>
+              </div>
+              <div class="rate-stat">
+                <span>Monthly Tax Set-Aside</span>
+                <strong class="mono" id="outMonthlyTax">$0/mo</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>2. 3-Tier Value Proposal Architect</h2>
+              <p class="muted">Anchor clients with Good / Better / Best packages so the middle tier wins.</p>
+            </div>
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Estimated Base Effort (Hours)</span>
+                <input type="number" id="tierBaseHours" min="4" step="2" value="40" />
+              </label>
+              <label class="field">
+                <span>Client Value Multiplier (1.0x–2.5x)</span>
+                <input type="number" id="tierMultiplier" min="1" max="3" step="0.1" value="1.2" />
+              </label>
+            </div>
+
+            <div class="tier-cards" id="tierPreviewCards">
+              <div class="tier-card">
+                <div class="tier-badge">Option 1 • Essential</div>
+                <strong class="tier-price mono" id="tier1Price">$0</strong>
+                <p class="muted">Core deliverables only. Standard timeline. 2 revision rounds.</p>
+                <span class="tier-eff mono" id="tier1Eff"></span>
+              </div>
+              <div class="tier-card tier-featured">
+                <div class="tier-badge">Option 2 • Recommended</div>
+                <strong class="tier-price mono" id="tier2Price">$0</strong>
+                <p class="muted">Core + strategy workshop, QA polish, launch support &amp; handover Looms.</p>
+                <span class="tier-eff mono" id="tier2Eff"></span>
+              </div>
+              <div class="tier-card">
+                <div class="tier-badge">Option 3 • Full Partner</div>
+                <strong class="tier-price mono" id="tier3Price">$0</strong>
+                <p class="muted">Everything in Recommended + priority turnaround &amp; 30-day optimization retainer.</p>
+                <span class="tier-eff mono" id="tier3Eff"></span>
+              </div>
+            </div>
+
+            <div class="card-footer-inline">
+              <button id="btnPushTiers" class="btn btn-primary">Send Tiers to Proposal Studio →</button>
+              <span id="tierPushMsg" class="toast-inline"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PROPOSAL STUDIO -->
+      <section id="view-proposal" class="view">
+        <div class="builder-layout">
+          <div class="builder-controls card no-print">
+            <div class="card-header">
+              <h2>Proposal Editor</h2>
+              <div class="inline-btns">
+                <button id="btnSaveProposal" class="btn btn-secondary btn-sm">Save</button>
+                <button id="btnProposalToInvoice" class="btn btn-secondary btn-sm">→ Invoice</button>
+                <button id="btnPrintProposal" class="btn btn-primary btn-sm">Export PDF</button>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Client / Company</span>
+                <input type="text" id="propClient" value="Acme Commerce Inc." />
+              </label>
+              <label class="field">
+                <span>Contact Person</span>
+                <input type="text" id="propContact" value="Jordan Vance, VP Growth" />
+              </label>
+              <label class="field">
+                <span>Project Title</span>
+                <input type="text" id="propTitle" value="Conversion-Focused Storefront Redesign" />
+              </label>
+              <label class="field">
+                <span>Valid Until</span>
+                <input type="date" id="propValidUntil" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Executive Summary &amp; Outcomes</span>
+              <textarea id="propSummary" rows="3">We will redesign your primary acquisition funnel and storefront experience to reduce checkout friction, elevate brand authority, and lift mobile conversion rates within 4 weeks.</textarea>
+            </label>
+
+            <label class="field">
+              <span>Key Deliverables (one per line)</span>
+              <textarea id="propDeliverables" rows="4">UX audit & conversion architecture blueprint
+High-fidelity responsive design system (Desktop & Mobile)
+Production-ready frontend implementation & speed optimization
+Analytics event tracking & 14-day post-launch QA support</textarea>
+            </label>
+
+            <div class="sub-heading">3-Tier Investment Options</div>
+            <div class="form-grid-3">
+              <label class="field">
+                <span>Essential ($)</span>
+                <input type="number" id="propTier1" value="5400" />
+              </label>
+              <label class="field">
+                <span>Recommended ($)</span>
+                <input type="number" id="propTier2" value="7800" />
+              </label>
+              <label class="field">
+                <span>Full Partner ($)</span>
+                <input type="number" id="propTier3" value="11500" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Timeline Milestones (one per line: Week — Milestone)</span>
+              <textarea id="propTimeline" rows="3">Week 1 — Discovery, UX Audit & Strategy Alignment
+Week 2–3 — Visual Design System & Interactive Build
+Week 4 — QA Testing, Performance Audit & Live Launch</textarea>
+            </label>
+
+            <label class="field">
+              <span>Payment &amp; Scope Terms</span>
+              <textarea id="propTerms" rows="2">50% deposit reserves your start date; 50% due upon final approval prior to handoff. Includes 2 structured revision rounds; out-of-scope additions are quoted separately.</textarea>
+            </label>
+
+            <div class="saved-strip">
+              <div class="sub-heading">Saved Proposals</div>
+              <div id="savedProposalsList" class="chip-list"></div>
+            </div>
+          </div>
+
+          <!-- Live Print-Ready Proposal Sheet -->
+          <div class="document-preview-wrap">
+            <article id="proposalPrintArea" class="paper-sheet">
+              <div class="paper-top-accent"></div>
+              <header class="paper-header">
+                <div>
+                  <div class="paper-brand" id="pvPropStudio">Northstar Design Studio</div>
+                  <div class="paper-tagline" id="pvPropTagline">Product Design &amp; Web Systems</div>
+                </div>
+                <div class="paper-meta-right">
+                  <div class="paper-doc-type">PROJECT PROPOSAL</div>
+                  <div class="mono" id="pvPropDate">Valid until —</div>
+                </div>
+              </header>
+
+              <div class="paper-hero">
+                <div class="paper-kicker">Prepared exclusively for <strong id="pvPropClient">Acme Commerce Inc.</strong> (<span id="pvPropContact">Jordan Vance</span>)</div>
+                <h2 id="pvPropTitle">Conversion-Focused Storefront Redesign</h2>
+                <p id="pvPropSummary"></p>
+              </div>
+
+              <div class="paper-section">
+                <h3>Scope &amp; Deliverables</h3>
+                <ul id="pvPropDeliverables" class="paper-list"></ul>
+              </div>
+
+              <div class="paper-section">
+                <h3>Investment Options</h3>
+                <div class="paper-tiers">
+                  <div class="paper-tier">
+                    <div class="pt-name">Option 01 • Essential</div>
+                    <div class="pt-price mono" id="pvPropTier1">$5,400</div>
+                    <p>Core scope execution with standard turnaround and 2 revision cycles.</p>
+                  </div>
+                  <div class="paper-tier pt-highlight">
+                    <div class="pt-name">Option 02 • Recommended ★</div>
+                    <div class="pt-price mono" id="pvPropTier2">$7,800</div>
+                    <p>Full deliverables + conversion workshop, QA polish, and handover training.</p>
+                  </div>
+                  <div class="paper-tier">
+                    <div class="pt-name">Option 03 • Full Partner</div>
+                    <div class="pt-price mono" id="pvPropTier3">$11,500</div>
+                    <p>Priority delivery + everything in Recommended + 30-day optimization sprint.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="paper-section">
+                <h3>Projected Timeline</h3>
+                <ul id="pvPropTimeline" class="paper-timeline"></ul>
+              </div>
+
+              <div class="paper-section paper-terms-box">
+                <h3>Terms &amp; Next Steps</h3>
+                <p id="pvPropTerms"></p>
+                <div class="sig-row">
+                  <div>
+                    <div class="sig-line"></div>
+                    <span>Client Signature &amp; Selected Option</span>
+                  </div>
+                  <div>
+                    <div class="sig-line"></div>
+                    <span>Date</span>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="paper-footer">
+                <span id="pvPropEmail">hello@northstar.studio</span>
+                <span id="pvPropWeb">northstar.studio</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: INVOICE STUDIO -->
+      <section id="view-invoice" class="view">
+        <div class="builder-layout">
+          <div class="builder-controls card no-print">
+            <div class="card-header">
+              <h2>Invoice Editor</h2>
+              <div class="inline-btns">
+                <button id="btnNewInvoice" class="btn btn-ghost btn-sm">Clear</button>
+                <button id="btnSaveInvoice" class="btn btn-secondary btn-sm">Save</button>
+                <button id="btnPrintInvoice" class="btn btn-primary btn-sm">Export PDF</button>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Invoice Number</span>
+                <input type="text" id="invNumber" value="INV-2026-001" />
+              </label>
+              <label class="field">
+                <span>Status</span>
+                <select id="invStatus">
+                  <option value="Draft">Draft</option>
+                  <option value="Sent" selected>Sent</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Overdue">Overdue</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Bill To (Client / Company)</span>
+                <input type="text" id="invClient" value="Acme Commerce Inc." />
+              </label>
+              <label class="field">
+                <span>Client Email</span>
+                <input type="email" id="invClientEmail" value="billing@acmecommerce.com" />
+              </label>
+              <label class="field">
+                <span>Issue Date</span>
+                <input type="date" id="invIssueDate" />
+              </label>
+              <label class="field">
+                <span>Due Date</span>
+                <input type="date" id="invDueDate" />
+              </label>
+            </div>
+
+            <div class="sub-heading-row">
+              <span class="sub-heading">Line Items</span>
+              <button id="btnAddLineItem" class="btn btn-ghost btn-sm">+ Add Item</button>
+            </div>
+            <div id="invLineItemsEditor" class="line-items-editor"></div>
+
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Tax Rate (%)</span>
+                <input type="number" id="invTaxPct" min="0" max="40" step="0.5" value="0" />
+              </label>
+              <label class="field">
+                <span>Discount ($)</span>
+                <input type="number" id="invDiscount" min="0" step="50" value="0" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Payment Instructions (ACH / Wire / Stripe / Wise link)</span>
+              <textarea id="invNotes" rows="2">Pay via ACH/Wire or card at pay.northstar.studio. Thank you for your business!</textarea>
+            </label>
+
+            <div class="saved-strip">
+              <div class="sub-heading">Invoice Ledger</div>
+              <div id="invoiceLedgerList" class="ledger-list"></div>
+            </div>
+          </div>
+
+          <!-- Live Print-Ready Invoice Sheet -->
+          <div class="document-preview-wrap">
+            <article id="invoicePrintArea" class="paper-sheet">
+              <div class="paper-top-accent"></div>
+              <header class="paper-header">
+                <div>
+                  <div class="paper-brand" id="pvInvStudio">Northstar Design Studio</div>
+                  <div class="paper-tagline" id="pvInvEmail">hello@northstar.studio</div>
+                </div>
+                <div class="paper-meta-right">
+                  <div class="paper-doc-type">INVOICE</div>
+                  <div class="mono" id="pvInvNumber">INV-2026-001</div>
+                  <div class="status-pill" id="pvInvStatus">Sent</div>
+                </div>
+              </header>
+
+              <div class="inv-meta-grid">
+                <div>
+                  <div class="paper-label">Billed To</div>
+                  <strong id="pvInvClient">Acme Commerce Inc.</strong>
+                  <div class="muted" id="pvInvClientEmail">billing@acmecommerce.com</div>
+                </div>
+                <div class="inv-dates">
+                  <div><span class="paper-label">Issued:</span> <span class="mono" id="pvInvIssue">—</span></div>
+                  <div><span class="paper-label">Due:</span> <strong class="mono" id="pvInvDue">—</strong></div>
+                </div>
+              </div>
+
+              <table class="inv-table">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th class="num">Qty</th>
+                    <th class="num">Rate</th>
+                    <th class="num">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="pvInvItemsBody"></tbody>
+              </table>
+
+              <div class="inv-totals">
+                <div class="inv-total-row">
+                  <span>Subtotal</span>
+                  <span class="mono" id="pvInvSubtotal">$0.00</span>
+                </div>
+                <div class="inv-total-row" id="pvInvDiscountRow">
+                  <span>Discount</span>
+                  <span class="mono" id="pvInvDiscount">-$0.00</span>
+                </div>
+                <div class="inv-total-row" id="pvInvTaxRow">
+                  <span>Tax (<span id="pvInvTaxPct">0</span>%)</span>
+                  <span class="mono" id="pvInvTax">$0.00</span>
+                </div>
+                <div class="inv-total-row inv-grand-total">
+                  <span>Total Due</span>
+                  <strong class="mono" id="pvInvTotal">$0.00</strong>
+                </div>
+              </div>
+
+              <div class="paper-section paper-terms-box">
+                <h3>Payment Instructions</h3>
+                <p id="pvInvNotes"></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: SCOPE GUARD -->
+      <section id="view-scope" class="view">
+        <div class="split-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Project Risk &amp; Scope-Creep Diagnostic</h2>
+              <p class="muted">Check every signal present in the discovery call to calculate your buffer &amp; deposit.</p>
+            </div>
+            <label class="field">
+              <span>Initial Project Estimate ($)</span>
+              <input type="number" id="scopeBaseBudget" value="5000" step="250" />
+            </label>
+
+            <div class="check-list" id="scopeChecklist">
+              <label class="check-item">
+                <input type="checkbox" data-risk="15" data-clause="All copy, brand assets, and third-party credentials must be supplied prior to kickoff; delays pause the delivery calendar day-for-day." />
+                <span><strong>Client assets not ready yet</strong> (+15% buffer)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-risk="20" data-clause="Rush turnaround fee (+20%) applies to compressed schedules; client agrees to 24-hour feedback windows." />
+                <span><strong>Tight or fixed launch deadline</strong> (+20% rush risk)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-risk="15" data-clause="Client appoints one Single Point of Contact (SPOC) to consolidate internal team feedback prior to each milestone review." />
+                <span><strong>3+ stakeholders / committee approvals</strong> (+15% coordination)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-risk="15" data-clause="Project includes two (2) consolidated revision rounds per milestone. Additional rounds or net-new features are billed via Change Order." />
+                <span><strong>Vague brief or "we'll know it when we see it"</strong> (+15% discovery)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-risk="20" data-clause="Third-party APIs, legacy plugins, or existing codebases are scoped on a best-effort basis; undocumented defects trigger a scoped change order." />
+                <span><strong>Legacy codebase / fragile third-party integrations</strong> (+20% tech debt)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-risk="10" data-clause="Final production files and IP transfer occur strictly upon receipt of full final invoice payment." />
+                <span><strong>New client with no referral or track record</strong> (+10% risk; require 50–60% upfront)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Recommended Protection Strategy</h2>
+            </div>
+            <div class="scope-metrics">
+              <div class="rate-stat">
+                <span>Risk Level</span>
+                <strong id="scopeRiskLabel">Low Risk</strong>
+              </div>
+              <div class="rate-stat">
+                <span>Recommended Buffer</span>
+                <strong class="mono" id="scopeBufferPct">10%</strong>
+              </div>
+              <div class="rate-stat">
+                <span>Adjusted Quote</span>
+                <strong class="mono" id="scopeAdjustedQuote">$5,500</strong>
+              </div>
+              <div class="rate-stat">
+                <span>Suggested Deposit</span>
+                <strong class="mono" id="scopeDepositPct">50% Upfront</strong>
+              </div>
+            </div>
+
+            <div class="sub-heading">Auto-Generated Scope Guardrail Clauses</div>
+            <textarea id="scopeClausesOut" rows="8" readonly></textarea>
+            <div class="card-footer-inline">
+              <button id="btnCopyClauses" class="btn btn-primary">Copy Clauses</button>
+              <button id="btnAppendClauses" class="btn btn-secondary">Append to Proposal Terms →</button>
+              <span id="scopeMsg" class="toast-inline"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: CLIENT VAULT -->
+      <section id="view-clients" class="view">
+        <div class="split-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Add Client</h2>
+            </div>
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Company / Brand</span>
+                <input type="text" id="cliCompany" placeholder="Lumina Labs" />
+              </label>
+              <label class="field">
+                <span>Primary Contact</span>
+                <input type="text" id="cliContact" placeholder="Maya Lin" />
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input type="email" id="cliEmail" placeholder="maya@luminalabs.io" />
+              </label>
+              <label class="field">
+                <span>Relationship Stage</span>
+                <select id="cliStage">
+                  <option value="Lead">Lead</option>
+                  <option value="Proposal Sent">Proposal Sent</option>
+                  <option value="Active Project" selected>Active Project</option>
+                  <option value="Retainer">Retainer</option>
+                  <option value="Past Client">Past Client</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Notes / Next Follow-Up</span>
+              <textarea id="cliNotes" rows="2" placeholder="Interested in Q2 landing page sprint. Follow up Tuesday."></textarea>
+            </label>
+            <div class="card-footer-inline">
+              <button id="btnAddClient" class="btn btn-primary">Save to Client Vault</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Client Directory</h2>
+            </div>
+            <div id="clientsList" class="clients-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+[
+  {
+    "day": 1,
+    "channel": "X / LinkedIn",
+    "theme": "Launch Story",
+    "title": "Why I stopped paying $360/year to send freelance proposals",
+    "body": "I did the math on my freelance admin stack last week:\n\n• Proposal tool: $29/mo\n• Invoicing add-on: $15/mo\n• Mini CRM: $12/mo\n= $672/year just to generate PDFs and track who paid me.\n\nSo I built StudioKit OS — a local-first rate calculator, 3-tier proposal builder, PDF invoice ledger, and scope-creep guard you pay $39 once for and own forever.\n\nTry the live interactive rate calculator here: {{SITE_URL}}#calculator"
+  },
+  {
+    "day": 2,
+    "channel": "X / Threads",
+    "theme": "Value Hook (Rate Math)",
+    "title": "The 2,000-hour freelance pricing trap",
+    "body": "The #1 reason solo freelancers burn out:\n\nThey want $100k/yr, divide by 2,000 hours, and charge $50/hr.\n\nReality:\n• Billable hours/wk: ~24 (not 40)\n• Working weeks/yr: ~46 (not 52)\n• Taxes + expenses + margin: ~43%\n\nYour true minimum hourly floor for $100k net is closer to $145–$155/hr.\n\nI built a free calculator to run your own numbers in 10 seconds: {{SITE_URL}}#calculator"
+  },
+  {
+    "day": 3,
+    "channel": "LinkedIn",
+    "theme": "Lead Magnet Promo",
+    "title": "Free 2026 Freelance Rate Sheet + 5 Client Email Scripts",
+    "body": "Sending a single flat price in a proposal forces clients into a Yes/No decision.\n\nSending 3 anchored tiers (Essential / Recommended / Full Partner) shifts the question to 'Which option fits us best?'\n\nI put my exact rate formula + 5 copy-paste scripts (budget qualification, Day-4 follow-up, scope pushback, and rate increases) into a free cheat sheet.\n\nGrab it here: {{SITE_URL}}#free-kit"
+  },
+  {
+    "day": 4,
+    "channel": "Reddit (r/freelance — Value First)",
+    "theme": "Education",
+    "title": "How I stopped losing margin to 'one quick extra tweak' requests",
+    "body": "Used to absorb 5–10 hours of free work per project because I hated sounding rigid. Switching to a two-path reply fixed it overnight:\n\n'Happy to add that! Since it sits outside our current milestone, I can send a $500 Change Order (adds 2 days), or park it in Phase 2 so we stay on budget. Which do you prefer?'\n\nZero awkwardness, and 70% of clients pick the paid add-on.\n\nFull breakdown + 4 more scripts: {{SITE_URL}}/guides/scope-creep-guide.html"
+  },
+  {
+    "day": 5,
+    "channel": "X / LinkedIn",
+    "theme": "Product Demo",
+    "title": "From 3-tier proposal to 50% deposit invoice in one click",
+    "body": "Admin friction kills momentum right after a client says yes.\n\nInside StudioKit OS:\n1. Run your true rate in Rate Lab\n2. Push Good / Better / Best tiers into Proposal Studio\n3. Export a clean white-label PDF\n4. Click '→ Invoice' to auto-generate the 50% kickoff deposit invoice\n\nNo logins. No cloud lock-in. $39 once.\nSee it in action: {{SITE_URL}}"
+  },
+  {
+    "day": 6,
+    "channel": "Indie Hackers / X",
+    "theme": "Build-in-Public",
+    "title": "Why local-first software is winning over subscription-fatigued solo founders",
+    "body": "Subscription fatigue is real. Solo designers and developers don't want another $39/mo login just to store 12 client invoices.\n\nMaking StudioKit OS 100% local-first (instant offline browser app + 1-click JSON backup) cut server costs to $0 and let us price it at $39 lifetime.\n\nRead our breakdown of the zero-subscription stack: {{SITE_URL}}/guides/no-subscription-freelance-stack.html"
+  },
+  {
+    "day": 7,
+    "channel": "X / LinkedIn",
+    "theme": "Weekly Recap & Offer",
+    "title": "One better-priced proposal pays for StudioKit OS 50x over",
+    "body": "Quick Sunday check-in for freelancers & solo agencies:\n\nIf you raise your quote by even $500 on one project using 3-tier anchoring and Scope Guard buffers, a $39 one-time toolkit pays for itself 12x over on day one—plus saves $1,000+ in SaaS rent over 3 years.\n\nOwn StudioKit OS forever: {{SITE_URL}}#pricing"
+  },
+  {
+    "day": 8,
+    "channel": "X",
+    "theme": "Script Drop",
+    "title": "What to reply when a client says 'Your price is too high'",
+    "body": "Never discount your rate. Discount the scope instead:\n\n'I don't discount my rates because it hurts quality—but we can fit your budget by focusing exclusively on [Core Deliverable] in a 2-week Phase 1 sprint.'\n\n11 more scripts like this are inside StudioKit OS: {{SITE_URL}}"
+  },
+  {
+    "day": 9,
+    "channel": "LinkedIn",
+    "theme": "Discovery Call Tip",
+    "title": "The 1 question that reveals budget without awkwardness",
+    "body": "Stop writing 6-page proposals for leads with a $500 budget.\n\nOn minute 12 of your discovery call, ask:\n'Projects like this typically fall between $5k and $12k depending on strategy and post-launch support. Does that align with what you had earmarked?'\n\nYou'll save 10 hours a month immediately.\nFull freelance pricing playbook: {{SITE_URL}}/guides/freelance-pricing-guide.html"
+  },
+  {
+    "day": 10,
+    "channel": "X / Threads",
+    "theme": "Scope Guard Spotlight",
+    "title": "6 red flags that mean you MUST add a 25% buffer to your quote",
+    "body": "Before quoting your next client, check how many apply:\n1. Assets/copy aren't ready yet\n2. 3+ stakeholders approving work\n3. Fixed urgent launch date\n4. Vague brief ('we'll know it when we see it')\n5. Legacy codebase or fragile plugins\n6. Brand-new client with no referral\n\nStudioKit OS calculates your risk buffer & writes the contract clauses automatically: {{SITE_URL}}"
+  },
+  {
+    "day": 11,
+    "channel": "X / LinkedIn",
+    "theme": "Comparison",
+    "title": "$1,404 over 3 years vs $39 once",
+    "body": "A $39/month freelance SaaS subscription quietly costs $1,404 over 3 years.\n\nAnd the day you cancel, you lose access to your templates and invoice history.\n\nStudioKit OS costs $39 once, runs offline forever, and exports clean JSON backups anytime.\n\nCompare side-by-side: {{SITE_URL}}"
+  },
+  {
+    "day": 12,
+    "channel": "LinkedIn",
+    "theme": "Lead Magnet",
+    "title": "Stop sending 'just checking in' follow-ups",
+    "body": "'Just checking in!' signals desperation.\n\nInstead, anchor to your calendar:\n'My next kickoff window opens Tuesday — happy to hold it for you until Thursday at 5pm. Any questions on the three options?'\n\nGrab 5 free client scripts + the Rate Formula Sheet here: {{SITE_URL}}#free-kit"
+  },
+  {
+    "day": 13,
+    "channel": "X",
+    "theme": "Product Polish",
+    "title": "Zero watermarks on your client PDFs",
+    "body": "Nothing says 'amateur' like sending a $7,500 proposal with 'Powered by SomeSaaS' stamped in the footer.\n\nEvery proposal and invoice PDF exported from StudioKit OS uses your studio name, tagline, and brand accent color—100% white-label.\n\nCheck out the live app: {{SITE_URL}}"
+  },
+  {
+    "day": 14,
+    "channel": "Product Hunt / Indie Hackers",
+    "theme": "Launch Push",
+    "title": "Launch Day: StudioKit OS — Local-First Freelance Business Suite",
+    "body": "Today we're sharing StudioKit OS: an offline, privacy-first workspace for independent designers, developers, and consultants who are tired of paying $30–$50/mo for basic proposal and invoicing tools.\n\nIncludes: Rate & 3-Tier Lab, PDF Proposal Studio, Invoice Ledger, Scope Guard, Client Vault, and 5 copy-paste playbooks.\n\nTry the interactive calculator & demo: {{SITE_URL}}"
+  },
+  {
+    "day": 15,
+    "channel": "X / LinkedIn",
+    "theme": "Retainer Tip",
+    "title": "The easiest $2,000/mo revenue is hiding in your past clients",
+    "body": "Most freelancers chase cold leads every month while ignoring the 5 past clients who already trust them.\n\n30 days after launch, pitch a 1-month no-lock-in optimization sprint. Even 2 clients at $1,500/mo = $3,000/mo baseline.\n\nFull retainer pitch script is included in StudioKit OS: {{SITE_URL}}"
+  },
+  {
+    "day": 16,
+    "channel": "X",
+    "theme": "Tax Reserve Tip",
+    "title": "Why $10k months still feel stressful without a tax reserve",
+    "body": "A $10,000 invoice isn't $10,000 of spendable cash.\n\nAuto-calculate your monthly tax set-aside before you quote a single hour so April never blindsides you.\n\nRun your numbers free here: {{SITE_URL}}#calculator"
+  },
+  {
+    "day": 17,
+    "channel": "LinkedIn",
+    "theme": "Onboarding",
+    "title": "Never start work before the 50% deposit clears",
+    "body": "One rule that eliminates 90% of freelance payment headaches:\n\nYour start date is reserved ONLY when the signed SOW and 50% deposit invoice are marked Paid.\n\nNeed a clean deposit invoice + onboarding checklist? Grab StudioKit OS ($39 once): {{SITE_URL}}#pricing"
+  },
+  {
+    "day": 18,
+    "channel": "X / Threads",
+    "theme": "Rate Raise Script",
+    "title": "How to raise rates on existing clients without losing them",
+    "body": "Give 30 days notice, state your higher new-client rate, and offer existing clients a preferred loyalty rate.\n\nZero awkwardness. Clear appreciation. Immediate margin lift.\n\nWord-for-word email script included in our 12-Script Vault inside StudioKit OS: {{SITE_URL}}"
+  },
+  {
+    "day": 19,
+    "channel": "LinkedIn",
+    "theme": "SEO Guide Share",
+    "title": "3-tier pricing psychology explained in 60 seconds",
+    "body": "Why does Option 2 win 65%+ of the time?\n\nOption 1 sets your floor. Option 3 anchors high value (priority + retainer). Option 2 feels like the smart, balanced choice.\n\nRead our short guide on structuring all 3 tiers: {{SITE_URL}}/guides/freelance-pricing-guide.html"
+  },
+  {
+    "day": 20,
+    "channel": "X",
+    "theme": "Agency Tier Spotlight",
+    "title": "Running a boutique 2–10 person studio? Self-host StudioKit OS.",
+    "body": "Our $79 Agency License includes up to 10 team seats plus the full clean HTML/CSS/JS source code so you can host your studio's proposal & invoice tool on your own domain.\n\nZero per-seat SaaS fees ever: {{SITE_URL}}#pricing"
+  },
+  {
+    "day": 21,
+    "channel": "X / LinkedIn",
+    "theme": "Lead Magnet",
+    "title": "Free weekend audit: Are you undercharging by 30%?",
+    "body": "Take 2 minutes this weekend to check your real billable rate against your take-home income goal.\n\nUse the free interactive calculator + grab 5 client follow-up scripts: {{SITE_URL}}#calculator"
+  },
+  {
+    "day": 22,
+    "channel": "X",
+    "theme": "Overdue Invoice Tip",
+    "title": "Stop apologizing when chasing late invoices",
+    "body": "Replace: 'Sorry to bother you again! Just wondering if you saw my invoice?'\n\nWith: 'Checking in on Invoice #004 due May 1. Could you confirm when payment is scheduled to clear? Per our agreement, final file handoff resumes once settled.'\n\nCalm. Professional. Effective.\nMore scripts: {{SITE_URL}}"
+  },
+  {
+    "day": 23,
+    "channel": "LinkedIn",
+    "theme": "Privacy & Ownership",
+    "title": "Where does your client financial data actually live?",
+    "body": "Every time a SaaS tool hikes prices or shuts down, solo operators scramble to export PDFs.\n\nStudioKit OS stores your entire ledger locally in your browser with 1-click JSON backups you own on your hard drive.\n\nSee how it works: {{SITE_URL}}"
+  },
+  {
+    "day": 24,
+    "channel": "X / Threads",
+    "theme": "Contract Clause",
+    "title": "The '21-day inactivity' clause every freelancer needs",
+    "body": "Ever had a client vanish for 6 weeks and then demand overnight delivery when they reappear?\n\nAdd this to your SOW: 'Projects inactive for 21+ calendar days due to Client delay may incur a 15% rescheduling fee.'\n\nIncluded in our starter Services Agreement inside StudioKit OS: {{SITE_URL}}"
+  },
+  {
+    "day": 25,
+    "channel": "LinkedIn",
+    "theme": "Tool Comparison",
+    "title": "Cut $1,200 in recurring SaaS bloat this quarter",
+    "body": "Cutting $40/mo in unnecessary admin software is equivalent to landing an extra $700 client every year—with zero extra hours worked.\n\nHere's the lightweight zero-subscription stack we recommend: {{SITE_URL}}/guides/no-subscription-freelance-stack.html"
+  },
+  {
+    "day": 26,
+    "channel": "X",
+    "theme": "Multi-Currency",
+    "title": "Bill global clients in USD, EUR, GBP, CAD, or AUD",
+    "body": "Working with international clients? Switch currencies once in Studio Pulse and every rate calculation, 3-tier proposal, and PDF invoice updates instantly.\n\n$39 one-time • Own forever: {{SITE_URL}}#pricing"
+  },
+  {
+    "day": 27,
+    "channel": "X / LinkedIn",
+    "theme": "Testimonial Prompt",
+    "title": "When to ask for a client testimonial (timing is everything)",
+    "body": "Don't wait 3 months after launch to ask for a quote.\n\nAsk the exact afternoon a client replies 'We love this!'—and give them a 2-sentence prompt tied to the outcome you delivered.\n\nCopy the exact email inside StudioKit OS: {{SITE_URL}}"
+  },
+  {
+    "day": 28,
+    "channel": "LinkedIn",
+    "theme": "Lead Magnet",
+    "title": "Free Freelance Pricing & Script Pack",
+    "body": "Before you send next week's proposals, grab our free Rate Formula Cheat Sheet + 5 high-converting client email scripts.\n\nInstant access, zero fluff: {{SITE_URL}}#free-kit"
+  },
+  {
+    "day": 29,
+    "channel": "X",
+    "theme": "Guarantee & Offer",
+    "title": "Try StudioKit OS risk-free for 30 days",
+    "body": "Download StudioKit OS, build your next 3-tier proposal and PDF invoice, and if it doesn't save you hours and pay for itself on your very next client, reply for a 100% refund.\n\nGet instant access ($39 once): {{SITE_URL}}#pricing"
+  },
+  {
+    "day": 30,
+    "channel": "X / LinkedIn",
+    "theme": "Monthly Milestone",
+    "title": "Start next month with clean pricing, sharp proposals & $0 monthly admin rent",
+    "body": "New month reset for freelancers & solo studios:\n✓ Know your real profitable hourly & day rate\n✓ Send 3-tier white-label PDF proposals\n✓ Protect scope before kickoff\n✓ Stop paying $39/month forever\n\nOwn StudioKit OS for $39: {{SITE_URL}}#pricing"
+  }
+]

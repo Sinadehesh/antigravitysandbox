@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudioKit OS — Own Your Freelance Proposal, Pricing &amp; Invoice Studio Forever</title>
+  <meta name="description" content="Stop paying $360/year to rent freelance admin SaaS. StudioKit OS is a local-first pricing calculator, 3-tier proposal builder, PDF invoice studio, and template vault you own forever for $39." />
+  <meta property="og:title" content="StudioKit OS — Stop Renting Freelance Admin SaaS" />
+  <meta property="og:description" content="Local-first freelance pricing lab, 3-tier proposal studio, PDF invoices, scope guard & 5 proven templates. Pay $39 once, own forever." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="./index.html" class="brand-lockup">
+        <span class="brand-badge">SK</span>
+        <span class="brand-word">StudioKit OS</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">What's Inside</a>
+        <a href="#calculator">ROI Calculator</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./guides/freelance-pricing-guide.html">Guides</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#pricing" class="btn btn-primary btn-sm">Get StudioKit — $39</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">LOCAL-FIRST • ZERO SUBSCRIPTIONS • OWN FOREVER</div>
+        <h1>Stop paying <span class="strike">$360/year</span> to send proposals and invoices.</h1>
+        <p class="hero-lead">
+          <strong>StudioKit OS</strong> is a private, offline-ready freelance operating system:
+          true rate calculator, agency-grade 3-tier PDF proposals, invoice ledger, scope-creep estimator,
+          and 5 battle-tested client playbooks. Pay once. Keep forever.
+        </p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-primary btn-lg">Own StudioKit for $39 →</a>
+          <a id="heroDemoLink" href="/product/app/index.html" class="btn btn-outline btn-lg">Try Live Interactive App</a>
+        </div>
+        <div class="trust-strip">
+          <span>✓ Works offline on Mac, Windows &amp; Linux</span>
+          <span>✓ Zero monthly rent or lock-in</span>
+          <span>✓ 30-day no-questions refund</span>
+        </div>
+      </div>
+
+      <!-- Interactive Mini Preview Card -->
+      <div class="hero-card">
+        <div class="window-dots">
+          <span></span><span></span><span></span>
+          <small>StudioKit OS • Live Preview</small>
+        </div>
+        <div class="preview-tabs" role="tablist">
+          <button class="ptab active" data-tab="rate">Rate Lab</button>
+          <button class="ptab" data-tab="proposal">3-Tier Proposal</button>
+          <button class="ptab" data-tab="invoice">PDF Invoice</button>
+          <button class="ptab" data-tab="scope">Scope Guard</button>
+        </div>
+        <div class="preview-body" id="heroPreviewBody">
+          <!-- Populated dynamically by site.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem / Comparison Strip -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head center">
+        <div class="eyebrow">THE SUBSCRIPTION TRAP</div>
+        <h2>You don't need another $39/month cloud account just to bill clients.</h2>
+        <p class="muted">
+          Traditional freelance suites lock your client history behind recurring billing, bloated CRMs, and surprise tier upgrades.
+          StudioKit runs directly in your browser with instant 1-click JSON backups.
+        </p>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Typical Freelance SaaS</th>
+              <th class="col-highlight">StudioKit OS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>3-Year Cost</td>
+              <td class="mono bad">$1,044 – $1,764</td>
+              <td class="mono good col-highlight">$39 once</td>
+            </tr>
+            <tr>
+              <td>True Rate &amp; 3-Tier Proposal Pricing Lab</td>
+              <td>Manual guesswork</td>
+              <td class="col-highlight">Built-in &amp; synced</td>
+            </tr>
+            <tr>
+              <td>Print-Ready PDF Proposals &amp; Invoices</td>
+              <td>Branded watermarks on low tiers</td>
+              <td class="col-highlight">Clean white-label PDFs</td>
+            </tr>
+            <tr>
+              <td>Scope-Creep Risk Estimator &amp; Clauses</td>
+              <td>Not included</td>
+              <td class="col-highlight">Auto-generated clauses</td>
+            </tr>
+            <tr>
+              <td>Data Privacy &amp; Offline Access</td>
+              <td>Cloud-only, requires login</td>
+              <td class="col-highlight">100% local + JSON backup</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive ROI & Rate Calculator -->
+  <section id="calculator" class="section">
+    <div class="container">
+      <div class="calc-card">
+        <div class="calc-left">
+          <div class="eyebrow">INTERACTIVE DEMO</div>
+          <h2>Calculate your true freelance rate &amp; 3-year SaaS savings</h2>
+          <p class="muted">
+            Most solo designers, developers, and consultants undercharge by 25–40% because they forget non-billable hours and tax reserves. Try the live engine from StudioKit OS:
+          </p>
+
+          <div class="slider-group">
+            <label>
+              <span>Target Annual Net Take-Home</span>
+              <strong class="mono" id="calcIncomeVal">$100,000</strong>
+            </label>
+            <input type="range" id="calcIncome" min="40000" max="250000" step="5000" value="100000" />
+          </div>
+
+          <div class="slider-group">
+            <label>
+              <span>Billable Hours per Week</span>
+              <strong class="mono" id="calcHoursVal">24 hrs/wk</strong>
+            </label>
+            <input type="range" id="calcHours" min="12" max="40" step="2" value="24" />
+          </div>
+
+          <div class="slider-group">
+            <label>
+              <span>Current Freelance SaaS Spend ($/month)</span>
+              <strong class="mono" id="calcSaasVal">$39/mo</strong>
+            </label>
+            <input type="range" id="calcSaas" min="15" max="120" step="3" value="39" />
+          </div>
+        </div>
+
+        <div class="calc-right">
+          <div class="calc-result-item">
+            <span>Your True Minimum Hourly Rate</span>
+            <strong class="mono accent-text" id="resHourly">$135/hr</strong>
+            <small>Includes 28% tax reserve + 15% profit margin across 46 working weeks</small>
+          </div>
+          <div class="calc-result-item">
+            <span>Recommended 3-Tier Project Anchor (40h)</span>
+            <strong class="mono" id="resProject">$6,500 • $9,400 • $13,900</strong>
+            <small>Essential / Recommended / Full Partner options</small>
+          </div>
+          <div class="calc-result-item highlight-box">
+            <span>3-Year Subscription Savings with StudioKit OS</span>
+            <strong class="mono good" id="resSavings">$1,365 saved</strong>
+            <small>Pays for itself in month 1 — and just one better-priced proposal pays for it 50x over.</small>
+          </div>
+          <a href="#pricing" class="btn btn-primary btn-full">Unlock the Full StudioKit OS ($39) →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Bento Grid -->
+  <section id="features" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">EVERYTHING INCLUDED IN THE BUNDLE</div>
+        <h2>One calm workspace + five battle-tested freelance playbooks.</h2>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card">
+          <div class="bento-num">01</div>
+          <h3>Rate &amp; 3-Tier Pricing Lab</h3>
+          <p>Reverse-engineer your exact hourly and day rates from take-home income, taxes, overhead, and billable utilization—then push Good / Better / Best tiers directly into your proposal.</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-num">02</div>
+          <h3>Proposal Studio (Print-to-PDF)</h3>
+          <p>Brand your proposal with your studio accent color, add deliverables, timeline milestones, and 3-tier options, and export a clean agency-grade PDF in one click.</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-num">03</div>
+          <h3>Invoice Studio &amp; Ledger</h3>
+          <p>Convert any proposal into a 50% deposit invoice instantly. Multi-currency support, automatic tax/discount math, payment status tracking, and print-ready invoice PDFs.</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-num">04</div>
+          <h3>Scope Guard Diagnostic</h3>
+          <p>Check off project red flags (committee approvals, tight timelines, missing assets) to calculate your exact contingency buffer and auto-generate polite protective clauses.</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-num">05</div>
+          <h3>12 High-Converting Email Scripts</h3>
+          <p>Word-for-word scripts for warm outreach, qualifying leads, pushing back on lowball budgets, collecting overdue invoices, raising rates, and pitching monthly retainers.</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-num">06</div>
+          <h3>Contracts, Discovery &amp; Onboarding</h3>
+          <p>Includes the 20-Minute Discovery Call Playbook, Scope-Creep Pushback Scripts, a Plain-English Services Agreement starter template, and a 10-point Client Onboarding Checklist.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="section-head center">
+        <div class="eyebrow">SIMPLE ONE-TIME PRICING</div>
+        <h2>Pay once. Run your studio forever.</h2>
+        <p class="muted">Instant digital download (ZIP). Free lifetime v1.x updates. 30-day no-questions-asked refund.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier">SOLO STUDIO LICENSE</div>
+          <div class="price-row">
+            <strong class="mono">$39</strong>
+            <span>USD • one-time</span>
+          </div>
+          <p class="muted">Everything an independent designer, developer, writer, or consultant needs to price higher and get paid cleanly.</p>
+          <ul class="price-list">
+            <li>✓ Complete StudioKit OS Offline Web App</li>
+            <li>✓ Unlimited Proposals, Invoices &amp; Clients</li>
+            <li>✓ Rate &amp; 3-Tier Value Pricing Lab</li>
+            <li>✓ Scope Guard Risk &amp; Clause Generator</li>
+            <li>✓ All 5 Freelance Template Playbooks</li>
+            <li>✓ Free lifetime v1.x updates</li>
+          </ul>
+          <a id="buySoloBtn" href="#" class="btn btn-outline btn-full">Get Solo License — $39</a>
+        </div>
+
+        <div class="price-card price-featured">
+          <div class="popular-tag">BEST VALUE • AGENCY &amp; SOURCE</div>
+          <div class="price-tier">AGENCY &amp; WHITE-LABEL</div>
+          <div class="price-row">
+            <strong class="mono">$79</strong>
+            <span>USD • one-time</span>
+          </div>
+          <p class="muted">For boutique studios, small teams (up to 10 seats), and creators who want full unminified source code to customize or host on their own domain.</p>
+          <ul class="price-list">
+            <li>✓ Everything in Solo Studio License</li>
+            <li>✓ Team license for up to 10 studio seats</li>
+            <li>✓ Full clean HTML/CSS/JS source code</li>
+            <li>✓ Self-host on your own custom domain</li>
+            <li>✓ Commercial client-use rights for all templates</li>
+            <li>✓ Priority email setup support</li>
+          </ul>
+          <a id="buyAgencyBtn" href="#" class="btn btn-primary btn-full">Get Agency License — $79 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Lead Magnet Strip (Feeds Automated 7-Day Email Sequence) -->
+  <section id="free-kit" class="section section-alt">
+    <div class="container">
+      <div class="lead-box">
+        <div>
+          <div class="eyebrow">NOT READY TO BUY YET?</div>
+          <h2>Grab the Free Freelance Rate Sheet + 5 Follow-Up Scripts</h2>
+          <p class="muted">
+            Get our instant Rate Formula Cheat Sheet and 5 client email templates (proposal follow-up, scope pushback, and rate increase) sent straight to your inbox—plus 1 practical freelance business tip per week.
+          </p>
+        </div>
+        <form id="leadForm" class="lead-form">
+          <input type="text" id="leadName" placeholder="First name" required />
+          <input type="email" id="leadEmail" placeholder="you@yourstudio.com" required />
+          <button type="submit" class="btn btn-primary">Send Me the Free Kit →</button>
+          <div id="leadStatus" class="lead-status" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO Resources Strip -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">FREE STUDIO PLAYBOOKS</div>
+        <h2>Practical guides to raising your freelance profit margin</h2>
+      </div>
+      <div class="guides-grid">
+        <a class="guide-card" href="./guides/freelance-pricing-guide.html">
+          <span class="guide-tag">PRICING</span>
+          <h3>How to Price Freelance Projects Without Undercharging</h3>
+          <p>The exact billable-utilization formula and 3-tier anchoring method that adds 30–50% to average deal size.</p>
+          <span class="guide-more">Read guide →</span>
+        </a>
+        <a class="guide-card" href="./guides/no-subscription-freelance-stack.html">
+          <span class="guide-tag">TOOLS</span>
+          <h3>The Zero-Subscription Freelance Admin Stack</h3>
+          <p>How solo studios cut $1,200+/year in recurring SaaS bloat while keeping proposals and invoicing faster and more private.</p>
+          <span class="guide-more">Read guide →</span>
+        </a>
+        <a class="guide-card" href="./guides/scope-creep-guide.html">
+          <span class="guide-tag">CLIENTS</span>
+          <h3>How to Stop Scope Creep Without Sounding Difficult</h3>
+          <p>Four word-for-word scripts and two contract clauses that turn "one quick extra thing" into paid change orders.</p>
+          <span class="guide-more">Read guide →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section section-alt">
+    <div class="container faq-wrap">
+      <div class="section-head center">
+        <div class="eyebrow">FREQUENT QUESTIONS</div>
+        <h2>Straight answers before you buy</h2>
+      </div>
+
+      <details class="faq-item" open>
+        <summary>How does StudioKit OS work without a server or login?</summary>
+        <p>StudioKit OS is built as a local-first web app. Unzip the download, open <code>app/index.html</code> in Chrome, Safari, Edge, or Firefox, and bookmark it. All clients, proposals, and invoices save privately in your browser storage, and you can export/restore a complete JSON backup anytime in one click.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do the exported PDFs have any StudioKit watermark?</summary>
+        <p>Zero watermarks. Your studio name, tagline, contact details, and brand accent color sit at the top of every proposal and invoice PDF.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does it support currencies outside USD?</summary>
+        <p>Yes — USD ($), EUR (€), GBP (£), CAD (C$), and AUD (A$) are built in, and because you receive clean source code, adding any currency takes 10 seconds.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What if it isn't a fit for my workflow?</summary>
+        <p>Reply to your receipt email within 30 days and you'll get a 100% refund—no hoops, no guilt trip.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <div class="brand-lockup">
+          <span class="brand-badge">SK</span>
+          <span class="brand-word">StudioKit OS</span>
+        </div>
+        <p class="muted" style="margin-top:8px;">Own your freelance operating system. Zero subscriptions.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./lead-magnet.html">Free Rate Kit</a>
+        <a href="./guides/freelance-pricing-guide.html">Pricing Guide</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

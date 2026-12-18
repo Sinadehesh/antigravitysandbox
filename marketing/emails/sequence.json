@@ -1,0 +1,44 @@
+[
+  {
+    "dayOffset": 0,
+    "id": "email-1-welcome",
+    "subject": "Here's your Free Freelance Rate Sheet + 5 Client Scripts",
+    "body": "Hi {{NAME}},\n\nWelcome! Here is your instant link to the 2026 Freelance Rate Formula & 5 High-Leverage Client Email Scripts:\n\n→ {{SITE_URL}}/lead-magnet.html\n\nQuick win to try in the next 5 minutes: run the True Minimum Rate formula with your REAL billable hours (most freelancers bill 22–26 hrs/wk, not 40). Almost everyone discovers they've been underpricing by 25–40%.\n\nTomorrow I'll send you the exact 3-tier proposal structure that lifts average project fees without pushing harder.\n\nCheers,\nThe StudioKit Team"
+  },
+  {
+    "dayOffset": 1,
+    "id": "email-2-three-tier",
+    "subject": "Why single-price proposals quietly lose you 35% of your revenue",
+    "body": "Hi {{NAME}},\n\nWhen you send a client a single number ($4,500), their brain asks one question: 'Yes or No?'\n\nWhen you send three thoughtful tiers:\n• Option 1 (Essential): $4,500\n• Option 2 (Recommended): $6,500\n• Option 3 (Full Partner): $9,600\n\nTheir brain switches to: 'Which level of support fits us best?'\n\nIn StudioKit OS, the Rate Lab calculates all three tiers automatically from your real margin and pushes them straight into a clean white-label PDF proposal.\n\nTake a peek here: {{SITE_URL}}\n\nCheers,\nThe StudioKit Team"
+  },
+  {
+    "dayOffset": 3,
+    "id": "email-3-saas-tax",
+    "subject": "The $1,404 subscription hiding in your freelance stack",
+    "body": "Hi {{NAME}},\n\nQuick question: how much are you paying every month just to send proposals, track invoices, and keep client notes?\n\nAt $39/month, typical freelance SaaS costs $1,404 over 3 years—and the moment you cancel, your client templates disappear behind a paywall.\n\nThat's why we built StudioKit OS to run 100% locally in your browser with 1-click JSON backups. Pay $39 once. Own it forever.\n\nSee the full side-by-side comparison: {{SITE_URL}}\n\nCheers,\nThe StudioKit Team"
+  },
+  {
+    "dayOffset": 4,
+    "id": "email-4-scope-creep",
+    "subject": "How to reply to 'just one tiny extra tweak'",
+    "body": "Hi {{NAME}},\n\nScope creep rarely starts with a huge demand—it starts with one small unbilled favor.\n\nNext time a client asks for something outside your milestone, reply with two calm paths:\n\n'Happy to add that! I can send a quick $450 Change Order (adds 2 days), or we can park it in Phase 2 so we stay on budget. Which do you prefer?'\n\nInside StudioKit OS, the Scope Guard diagnostic scores project red flags BEFORE you send the proposal and writes protective clauses automatically.\n\nCheck it out: {{SITE_URL}}#features\n\nCheers,\nThe StudioKit Team"
+  },
+  {
+    "dayOffset": 5,
+    "id": "email-5-offer",
+    "subject": "Own your entire freelance OS for $39 (no subscriptions)",
+    "body": "Hi {{NAME}},\n\nIf you're ready to price with confidence, send cleaner PDF proposals, and cancel $360+/yr in recurring admin SaaS, StudioKit OS is ready for you:\n\n• Offline Rate & 3-Tier Pricing Lab\n• White-Label PDF Proposal & Invoice Studio\n• Scope Guard Risk & Clause Generator\n• Client Vault + 1-click JSON Backup\n• All 5 Playbooks (12 Email Scripts, Discovery Call Guide, Scope Responses, Services Agreement Template, Onboarding Checklist)\n\nGrab the Solo License ($39 once) or Agency + Source License ($79 once): {{SITE_URL}}#pricing\n\nBacked by our 30-day no-questions refund.\n\nCheers,\nThe StudioKit Team"
+  },
+  {
+    "dayOffset": 6,
+    "id": "email-6-objections",
+    "subject": "Quick answers about StudioKit OS (offline, currencies, refunds)",
+    "body": "Hi {{NAME}},\n\nA few common questions before folks pick up StudioKit OS:\n\n1. Does it work on Mac & Windows? Yes—it opens in any modern browser with zero installation and works offline.\n2. Are my client invoices private? 100%—data stays on your machine with 1-click JSON backup.\n3. Can I bill in EUR / GBP / CAD / AUD? Yes, multi-currency is built in.\n4. What if I don't love it? Reply within 30 days for a full refund.\n\nGet instant access here: {{SITE_URL}}#pricing\n\nCheers,\nThe StudioKit Team"
+  },
+  {
+    "dayOffset": 7,
+    "id": "email-7-closing",
+    "subject": "One better-priced proposal pays for it 50x over",
+    "body": "Hi {{NAME}},\n\nLast note in this welcome series! Even if you only use StudioKit OS to add a $500 risk buffer or win one Option 2 proposal this quarter, it pays for itself more than 12x over—and saves $1,000+ in SaaS fees over the next three years.\n\nWhenever you're ready to own your freelance toolkit forever, you can download it here:\n→ {{SITE_URL}}#pricing\n\nWishing you a profitable quarter,\nThe StudioKit Team"
+  }
+]

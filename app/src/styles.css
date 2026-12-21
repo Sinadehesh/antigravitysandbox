@@ -1,0 +1,257 @@
+/* Fonts are bundled with the site (no Google Fonts request, so no visitor
+   data goes to Google). Only the latin subsets are downloaded by browsers. */
+@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource-variable/plus-jakarta-sans/index.css";
+@import "@fontsource/caveat/latin-700.css";
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f7f3eb;
+  --color-cream-2: #efe8da;
+  --color-canopy: #161816;
+  --color-canopy-2: #1d201d;
+  --color-leaf: #233829;
+  --color-amber: #f2a93b;
+  --color-amber-hi: #ffc266;
+  --color-terra: #d94b38;
+  --color-terra-dark: #b83a29;
+  --color-slate: #222523;
+  --color-ink: #1e1d1a;
+  --color-ink-soft: #57524a;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canopy font-sans text-ink antialiased;
+  }
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-canopy);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-cream :focus-visible {
+    outline-color: var(--color-terra);
+  }
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+  /* Grid columns may shrink below their content, so bigger text wraps
+     instead of pushing the page wider than the phone. */
+  .grid > * {
+    min-width: 0;
+  }
+}
+
+/* ---------- Accessibility modes (set on the root wrapper) ---------- */
+.rm *,
+.rm *::before,
+.rm *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+.rm {
+  scroll-behavior: auto;
+}
+/* Text size: set on <html> so every rem-based size grows */
+html.lt1 {
+  font-size: 125%;
+}
+html.lt2 {
+  font-size: 150%;
+}
+/* The top bar keeps its normal size (its buttons are already 48px), so the
+   bigger text never pushes the menu button off a phone screen. */
+html.lt1 header > nav {
+  zoom: 0.8;
+}
+html.lt2 header > nav {
+  zoom: 0.6667;
+}
+/* With bigger text, the "today" timeline keeps only 00:00, 12:00 and 24:00 */
+html.lt1 .tick-mid,
+html.lt2 .tick-mid {
+  display: none;
+}
+/* With bigger text on a phone, each day's hours go under the day's name */
+@media (max-width: 480px) {
+  html.lt1 .hours-table tr,
+  html.lt2 .hours-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: 0.75rem;
+  }
+  html.lt1 .hours-table th,
+  html.lt2 .hours-table th {
+    padding-bottom: 0;
+  }
+  html.lt1 .hours-table td,
+  html.lt2 .hours-table td {
+    padding-top: 0.25rem;
+    padding-left: 0.5rem;
+  }
+}
+.hc {
+  --color-ink-soft: #2b2925;
+  --color-cream: #ffffff;
+  --color-canopy: #000000;
+  --color-canopy-2: #0b0b0b;
+}
+.hc .soft-on-dark {
+  color: #ffffff !important;
+}
+.hc .hairline {
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ---------- Pieces of the look ---------- */
+
+/* Neon sign glow on the logo */
+.neon {
+  text-shadow:
+    0 0 4px rgba(242, 169, 59, 0.9),
+    0 0 12px rgba(242, 169, 59, 0.55),
+    0 0 26px rgba(242, 169, 59, 0.35);
+}
+.neon-box {
+  box-shadow:
+    0 0 0 1px rgba(242, 169, 59, 0.55),
+    0 0 14px rgba(242, 169, 59, 0.35),
+    inset 0 0 12px rgba(242, 169, 59, 0.18);
+}
+
+/* Coaster buttons: pressed down 2px on click */
+.coaster {
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.18s,
+    background-color 0.18s;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
+}
+.coaster:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+}
+
+/* String-light bulbs under the navbar */
+.bulb {
+  transition:
+    background-color 0.4s,
+    box-shadow 0.4s;
+}
+.bulb.on {
+  background: var(--color-amber);
+  box-shadow:
+    0 0 6px 2px rgba(242, 169, 59, 0.7),
+    0 0 14px 4px rgba(242, 169, 59, 0.3);
+}
+
+/* Floating light bokeh in the hero */
+@keyframes float-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--o, 0.7);
+  }
+  100% {
+    transform: translate3d(var(--dx, 10px), -120px, 0);
+    opacity: 0;
+  }
+}
+.bokeh {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 205, 120, 0.95) 0%, rgba(242, 169, 59, 0.35) 45%, transparent 70%);
+  animation: float-up var(--d, 9s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(95, 211, 141, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(95, 211, 141, 0);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Dotted leader between a menu item and its price */
+.leader {
+  flex: 1;
+  border-bottom: 2px dotted rgba(247, 243, 235, 0.22);
+  transform: translateY(-5px);
+  min-width: 16px;
+}
+
+/* Polaroids */
+.polaroid {
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    rotate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 0.35s,
+    box-shadow 0.35s;
+}
+.polaroid:hover,
+.polaroid:focus-visible,
+.polaroid:focus-within {
+  rotate: 0deg !important;
+  scale: 1.03;
+  box-shadow:
+    0 0 0 2px rgba(242, 169, 59, 0.85),
+    0 18px 40px rgba(242, 169, 59, 0.22);
+}
+
+/* Drawers and modals */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes rise-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+.anim-fade {
+  animation: fade-in 0.25s ease-out both;
+}
+.anim-slide {
+  animation: slide-in-right 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.anim-rise {
+  animation: rise-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Hide scrollbars on horizontal pill rows */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,71 @@
+{
+  "_note": "Fallback menu used at build time when liveData is empty or unreachable. Prices are integer cents (500 = EUR 5.00) or [min, max] ranges. Allergens use EU Reg. 1169/2011 numbers 1-14, [] for none, \"ask\" to prompt guests to ask staff, or null to hide an item. Set \"alcohol\": true on alcoholic drinks to power the alcohol-free menu filter.",
+  "categories": [
+    {
+      "it": "Caffetteria", "en": "Coffee and hot drinks",
+      "items": [
+        { "it": "Caffè", "en": "Espresso", "price": [120, 170], "allergens": [] },
+        { "it": "Decaffeinato", "en": "Decaf espresso", "price": 140, "allergens": [] },
+        { "it": "Cappuccino", "en": "Cappuccino", "price": 150, "allergens": [7] },
+        { "it": "Orzo", "en": "Barley coffee", "price": [140, 170], "allergens": [1] },
+        { "it": "Ginseng", "en": "Ginseng coffee", "price": [140, 170], "allergens": [7] },
+        { "it": "Marocchino", "en": "Marocchino", "price": [200, 250], "allergens": [5, 7, 8] },
+        { "it": "Latte macchiato", "en": "Latte macchiato", "price": 200, "allergens": [7] },
+        { "it": "Caffè shakerato", "en": "Shaken iced espresso", "price": 250, "allergens": [] },
+        { "it": "Caffè shakerato corretto", "en": "Shaken iced espresso with liqueur", "price": 350, "allergens": [12], "alcohol": true },
+        { "it": "Caffè freddo", "en": "Iced coffee", "price": 150, "allergens": [] },
+        { "it": "Caffè freddo con latte", "en": "Iced milk coffee", "price": 250, "allergens": [7] },
+        { "it": "Tè caldo", "en": "Hot tea", "price": 250, "allergens": [] },
+        { "it": "Cioccolata calda", "en": "Hot chocolate", "price": 350, "allergens": [6, 7, 8] }
+      ]
+    },
+    {
+      "it": "Bibite", "en": "Soft drinks",
+      "items": [
+        { "it": "Spremuta", "en": "Freshly squeezed juice", "price": 350, "allergens": [] },
+        { "it": "Succo di frutta", "en": "Fruit juice", "price": 300, "allergens": [] },
+        { "it": "Bibita in lattina", "en": "Soft drink, can", "price": 300, "allergens": [] },
+        { "it": "Aperitivo analcolico", "en": "Alcohol-free aperitif", "price": 300, "allergens": [] }
+      ]
+    },
+    {
+      "it": "Birra, vino e liquori", "en": "Beer, wine and spirits",
+      "items": [
+        { "it": "Birra", "en": "Beer", "price": [300, 350], "allergens": [1, 12], "alcohol": true },
+        { "it": "Birra 66 cl", "en": "Beer, 66 cl", "price": 400, "allergens": [1, 12], "alcohol": true },
+        { "it": "Vino", "en": "Wine", "price": 350, "allergens": [12], "alcohol": true },
+        { "it": "Amaro", "en": "Amaro (herbal liqueur)", "price": 350, "allergens": [], "alcohol": true },
+        { "it": "Whiskey", "en": "Whiskey", "price": [350, 500], "allergens": [], "alcohol": true }
+      ]
+    },
+    {
+      "it": "Cocktail", "en": "Cocktails",
+      "items": [
+        { "it": "Aperol Spritz", "en": "Aperol Spritz", "price": 500, "allergens": [12], "alcohol": true },
+        { "it": "Campari Spritz", "en": "Campari Spritz", "price": 500, "allergens": [12], "alcohol": true },
+        { "it": "Hugo Spritz", "en": "Hugo Spritz", "price": 500, "allergens": [12], "alcohol": true },
+        { "it": "Negroni", "en": "Negroni", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Negroni Sbagliato", "en": "Negroni Sbagliato", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Gin Tonic", "en": "Gin and tonic", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Vodka Tonic", "en": "Vodka tonic", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Vodka Lemon", "en": "Vodka lemon", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Gin Lemon", "en": "Gin lemon", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Sex on the Beach", "en": "Sex on the Beach", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Mojito", "en": "Mojito", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Margarita", "en": "Margarita", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Cosmopolitan", "en": "Cosmopolitan", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Piña Colada", "en": "Piña colada", "price": 600, "allergens": [12], "alcohol": true },
+        { "it": "Blue Lagoon", "en": "Blue Lagoon", "price": 600, "allergens": [12], "alcohol": true }
+      ]
+    },
+    {
+      "it": "Da mangiare", "en": "Food",
+      "items": [
+        { "it": "Panzerotto classico", "en": "Classic panzerotto (tomato & mozzarella)", "price": 450, "allergens": [1, 7] },
+        { "it": "Brioche", "en": "Brioche (Italian croissant)", "price": 130, "allergens": [1, 3, 7, 8] },
+        { "it": "Panino", "en": "Sandwich", "price": [250, 400], "allergens": [1] },
+        { "it": "Toast", "en": "Toastie", "price": 350, "allergens": [1, 7] }
+      ]
+    }
+  ]
+}

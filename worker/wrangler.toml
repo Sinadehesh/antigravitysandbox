@@ -1,0 +1,26 @@
+# VenueText Kit — Cloudflare Worker (Free Tier Ready)
+# Run `npx wrangler kv namespace create VENUE_KV` and paste the returned ID below.
+
+name = "venuetext-unlocked-il-chiosco"
+main = "src/index.ts"
+compatibility_date = "2026-01-15"
+
+[vars]
+VENUE_NAME = "Unlocked il Chiosco"
+TIMEZONE = "Europe/Rome"
+AI_PROVIDER = "openai"      # "openai" | "gemini" | "anthropic" | "none"
+AI_MODEL = "gpt-4o-mini"    # e.g. "gpt-4o-mini", "gemini-2.5-flash", "claude-haiku-4-5"
+
+[[kv_namespaces]]
+binding = "VENUE_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Set secrets securely via Wrangler (never commit real keys):
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN
+#   npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
+#   npx wrangler secret put ALLOWED_CHAT_IDS        # comma-separated Telegram user/chat IDs
+#   npx wrangler secret put ADMIN_TOKEN             # bearer token for POST /admin/seed
+#   npx wrangler secret put VERCEL_DEPLOY_HOOK      # triggers static rebuild after publish
+#   npx wrangler secret put AI_API_KEY              # optional: enables natural-language messages
+#   npx wrangler secret put GOOGLE_PLACES_API_KEY   # optional: live Google reviews endpoint
+#   npx wrangler secret put GOOGLE_PLACE_ID         # optional: Google Place ID

@@ -1,0 +1,22 @@
+{
+  "name": "venuetext-hospitality-kit",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Telegram-Edit Hospitality Website Kit: Static-SSR React 19 + Tailwind v4 website, zero-JS QR menu, NFC review card, printable owner handoff pack, and a Cloudflare Worker that lets venue owners update prices, sold-out items, hours and banners from Telegram.",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "setup:worker": "node scripts/setup-worker.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "preview": "node scripts/preview.mjs",
+    "build:app": "npm --prefix app run build",
+    "build": "npm --prefix app run build && node build.mjs",
+    "build:html": "node build.mjs",
+    "check": "node check.mjs",
+    "verify": "npm --prefix app run build && node build.mjs && node check.mjs",
+    "typecheck": "npm --prefix app run typecheck",
+    "test:kit": "node --test test/*.test.mjs",
+    "test:worker": "npm --prefix worker test",
+    "test": "npm run test:kit && npm run test:worker",
+    "indexnow": "node indexnow.mjs"
+  }
+}

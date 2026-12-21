@@ -1,0 +1,8 @@
+node_modules/
+app/node_modules/
+app/dist-ssr/
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars
+.DS_Store
+*.log

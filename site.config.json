@@ -1,0 +1,258 @@
+{
+  "kit": "venuetext-hospitality-kit",
+  "theme": "night-garden",
+  "schemaType": "BarOrPub",
+  "timeZone": "Europe/Rome",
+  "currency": "EUR",
+  "siteUrl": "https://unlocked-il-chiosco.vercel.app",
+  "name": "Unlocked il Chiosco",
+  "venueKindIt": "chiosco bar",
+  "venueKindEn": "kiosk bar",
+  "phoneDisplay": "329 894 9040",
+  "phoneIntl": "+39 329 894 9040",
+  "phoneHref": "+393298949040",
+  "whatsapp": "393298949040",
+  "hostName": "Unlocked",
+  "legalName": "Unlocked il Chiosco",
+  "vatNumber": "00000000000",
+  "address": {
+    "street": "Corso Vittorio Emanuele II, 135",
+    "postalCode": "10138",
+    "city": "Torino",
+    "cityEn": "Turin",
+    "region": "TO",
+    "country": "IT",
+    "areaIt": "Zona Cenisia, a due passi da Porta Susa",
+    "areaEn": "Cenisia district, steps from Porta Susa",
+    "landmark": "Museo del Carcere Le Nuove"
+  },
+  "geo": {
+    "lat": 45.0704,
+    "lng": 7.6580
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Unlocked+Corso+Vittorio+Emanuele+II+135+Torino",
+  "googleReviewUrl": "https://g.page/r/replace-with-your-review-link/review",
+  "servesCuisineIt": [
+    "Caffetteria",
+    "Aperitivo",
+    "Cocktail",
+    "Panzerotti"
+  ],
+  "servesCuisineEn": [
+    "Coffee",
+    "Aperitivo",
+    "Cocktails",
+    "Panzerotti"
+  ],
+  "hours": [
+    {
+      "days": [
+        "Mo",
+        "Tu",
+        "We",
+        "Th"
+      ],
+      "opens": "08:00",
+      "closes": "02:00"
+    },
+    {
+      "days": [
+        "Fr"
+      ],
+      "opens": "08:00",
+      "closes": "03:00"
+    },
+    {
+      "days": [
+        "Sa"
+      ],
+      "opens": "15:00",
+      "closes": "03:00"
+    }
+  ],
+  "social": {
+    "instagram": "https://www.instagram.com/unlocked_ilchiosco",
+    "facebook": ""
+  },
+  "heroPhoto": "chiosco-sera.jpg",
+  "heroDayPhoto": "chiosco-giorno.jpg",
+  "aboutPhoto": "drink-tavolino.jpg",
+  "dayPhotos": [
+    "te-tavolino.jpg",
+    null,
+    "aperitivo.jpg"
+  ],
+  "photos": [
+    {
+      "file": "chiosco-giorno.jpg",
+      "it": "Il dehors del locale di giorno: insegna, vetrine, piante e lavagna con i prezzi",
+      "en": "The garden bar by day: sign, shelves, plants and price chalkboard",
+      "pos": "50% 22%",
+      "tag": "tables",
+      "noteIt": "Il chiosco di giorno",
+      "noteEn": "The garden bar by day",
+      "gallery": false
+    },
+    {
+      "file": "chiosco-sera.jpg",
+      "it": "Il dehors illuminato di sera, con le lucine sotto la tenda e la lavagna dei prezzi",
+      "en": "The garden bar at night, with string lights under the awning and the chalkboard menu",
+      "pos": "50% 22%",
+      "tag": "evening",
+      "noteIt": "Il locale di sera",
+      "noteEn": "The bar at night"
+    },
+    {
+      "file": "vetrina-sera.jpg",
+      "it": "Le vetrine illuminate di sera, con le lucine sotto il bancone",
+      "en": "The counter windows in the evening, lit with warm string lights",
+      "pos": "40% 55%",
+      "tag": "evening",
+      "noteIt": "Le vetrine accese",
+      "noteEn": "Windows lit up"
+    },
+    {
+      "file": "bottiglie.jpg",
+      "it": "Le mensole dietro il bancone con liquori, amari e bicchieri",
+      "en": "The shelves behind the counter with spirits, amari and glassware",
+      "pos": "35% 45%",
+      "tag": "drinks",
+      "noteIt": "Dietro il bancone",
+      "noteEn": "Behind the counter"
+    },
+    {
+      "file": "dehors-sera.jpg",
+      "it": "I tavolini all'aperto illuminati tra gli alberi durante l'aperitivo",
+      "en": "Outdoor tables under the trees with evening string lights on",
+      "tag": "evening",
+      "noteIt": "Le lucine accese, la sera",
+      "noteEn": "Lights on, evening"
+    },
+    {
+      "file": "natale.jpg",
+      "it": "Brindisi delle feste al bancone con vino bianco e birra tra rami di abete",
+      "en": "A festive toast at the counter with white wine and beer framed by fir branches",
+      "pos": "50% 45%",
+      "tag": "evening",
+      "noteIt": "Brindisi delle feste",
+      "noteEn": "Festive toast",
+      "season": "christmas"
+    },
+    {
+      "file": "natale-2.jpg",
+      "it": "Un calice di vino bianco alzato al bancone durante le feste",
+      "en": "A glass of white wine raised at the counter during the holidays",
+      "pos": "50% 55%",
+      "tag": "evening",
+      "noteIt": "Un calice per le feste",
+      "noteEn": "Holiday glass",
+      "gallery": false,
+      "season": "christmas"
+    },
+    {
+      "file": "natale-3.jpg",
+      "it": "Due calici di vino bianco sul bancone addobbato con rami di abete",
+      "en": "Two glasses of white wine on the counter decorated with fir branches",
+      "pos": "50% 60%",
+      "tag": "evening",
+      "noteIt": "Due calici sotto l'abete",
+      "noteEn": "Two glasses under the fir",
+      "gallery": false,
+      "season": "christmas"
+    },
+    {
+      "file": "natale-4.jpg",
+      "it": "Vino bianco e birra sul bancone davanti alla lavagna natalizia",
+      "en": "White wine and beer on the counter in front of the holiday chalkboard",
+      "pos": "50% 60%",
+      "tag": "evening",
+      "noteIt": "Vino e birra per le feste",
+      "noteEn": "Wine and beer for the holidays",
+      "gallery": false,
+      "season": "christmas"
+    },
+    {
+      "file": "drink-tavolino.jpg",
+      "it": "Due drink freddi su un tavolino all'ombra degli alberi",
+      "en": "Two cold drinks on an outdoor table in the shade of the trees",
+      "tag": "drinks",
+      "noteIt": "Due drink freddi all'ombra",
+      "noteEn": "Two cold drinks in the shade"
+    },
+    {
+      "file": "aperitivo.jpg",
+      "it": "Una fila di spritz con ghiaccio e una fetta d'arancia pronti sul bancone",
+      "en": "A row of spritz with ice and orange slices lined up for aperitivo",
+      "pos": "50% 75%",
+      "tag": "drinks",
+      "noteIt": "Spritz pronti per l'aperitivo",
+      "noteEn": "Spritz lined up for aperitivo"
+    },
+    {
+      "file": "cocktail.jpg",
+      "it": "Due cocktail in coppa Martini appena preparati al bancone",
+      "en": "Two cocktails in Martini glasses, freshly poured at the counter",
+      "pos": "50% 70%",
+      "tag": "drinks",
+      "noteIt": "Cocktail appena fatti",
+      "noteEn": "Cocktails, freshly poured"
+    },
+    {
+      "file": "toast.jpg",
+      "it": "Toast prosciutto e formaggio appena fatti, tagliati a triangolo",
+      "en": "Freshly toasted ham and cheese sandwiches, cut into triangles",
+      "tag": "food",
+      "noteIt": "Toast appena fatti",
+      "noteEn": "Fresh toasties"
+    },
+    {
+      "file": "te-tavolino.jpg",
+      "it": "Due bevande calde su un tavolino sotto la tenda e gli alberi",
+      "en": "Two hot drinks on a table under the awning and trees",
+      "pos": "50% 80%",
+      "tag": "tables",
+      "noteIt": "Una pausa calda sotto la tenda",
+      "noteEn": "A warm break under the awning"
+    }
+  ],
+  "reviews": {
+    "source": "Google",
+    "rating": 4.0,
+    "count": 120,
+    "asOf": "2026-12-21",
+    "items": [
+      {
+        "name": "Marco R.",
+        "lang": "it",
+        "text": "Spritz ottimi, panzerotti caldi e prezzi onesti lungo Corso Vittorio. Perfetto per l'aperitivo con gli amici.",
+        "en": "Great spritz, hot panzerotti and honest prices along Corso Vittorio. Ideal for an aperitivo with friends."
+      },
+      {
+        "name": "Elena S.",
+        "lang": "en",
+        "text": "Relaxed outdoor kiosk right near Porta Susa with friendly staff, fair drink prices and great evening atmosphere."
+      },
+      {
+        "name": "Davide P.",
+        "lang": "it",
+        "text": "Punto di ritrovo fisso in zona Cenisia: comodo per il caffè al mattino e ancora meglio la sera sotto gli alberi.",
+        "en": "Regular hangout spot in Cenisia: easy for morning coffee and even better in the evening under the trees."
+      }
+    ]
+  },
+  "indexNowKey": "",
+  "notice": {
+    "target": "menu",
+    "it": {
+      "text": "Aperitivo tutti i giorni dalle 16:00: spritz, cocktail e panzerotti.",
+      "link": "Vedi il menu"
+    },
+    "en": {
+      "text": "Daily aperitivo from 4pm: spritz, cocktails and fresh panzerotti.",
+      "link": "View menu"
+    }
+  },
+  "telegramBot": "",
+  "liveData": "",
+  "liveReviews": ""
+}

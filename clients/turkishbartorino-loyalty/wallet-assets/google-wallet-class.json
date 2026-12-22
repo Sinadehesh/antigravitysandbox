@@ -1,0 +1,66 @@
+{
+  "id": "ISSUER_ID.turkish_bar_torino_vip",
+  "issuerName": "Turkish Bar Torino",
+  "programName": "Club Aperitivo & Caffè",
+  "reviewStatus": "UNDER_REVIEW",
+  "hexBackgroundColor": "#0f1622",
+  "programLogo": {
+    "sourceUri": {
+      "uri": "https://turkishbartorino.it/loyalty/wallet-assets/logo-google-wallet.png"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "it",
+        "value": "Logo Turkish Bar Torino"
+      }
+    }
+  },
+  "heroImage": {
+    "sourceUri": {
+      "uri": "https://turkishbartorino.it/loyalty/wallet-assets/hero-google-wallet.png"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "it",
+        "value": "Turkish Bar Torino di sera sotto le lucine"
+      }
+    }
+  },
+  "locations": [
+    {
+      "latitude": 45.0603,
+      "longitude": 7.6445
+    }
+  ],
+  "textModulesData": [
+    {
+      "id": "today_offer",
+      "header": "OFFERTA DI OGGI",
+      "body": "Spritz €5 · Aperitivo sotto le lucine tutti i giorni"
+    },
+    {
+      "id": "reward_rule",
+      "header": "PREMIO FEDELTÀ",
+      "body": "Raccogli 5 timbri (caffè, tè turco, birra, spritz o cocktail) e il 6° drink è gratis!"
+    },
+    {
+      "id": "venue_info",
+      "header": "DOVE SIAMO",
+      "body": "Via Osasco, 21a (Parco Braccini), 10141 Torino · Tutti i giorni 08:00–22:00"
+    }
+  ],
+  "linksModuleData": {
+    "uris": [
+      {
+        "uri": "https://turkishbartorino.it/menu/",
+        "description": "Guarda il Menu e Prezzi",
+        "id": "menu_link"
+      },
+      {
+        "uri": "tel:+393914930306",
+        "description": "Chiama Turkish Bar",
+        "id": "call_link"
+      }
+    ]
+  }
+}

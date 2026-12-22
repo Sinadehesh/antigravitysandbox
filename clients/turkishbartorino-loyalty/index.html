@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turkish Bar Torino — Loyalty Card & NFC Hub</title>
+  <style>
+    :root {
+      --bg: #0b111b;
+      --surface: #121b2b;
+      --surface-2: #19253a;
+      --gold: #f2c66d;
+      --gold-soft: rgba(242, 198, 109, 0.16);
+      --gold-border: rgba(242, 198, 109, 0.34);
+      --cream: #f9f5ec;
+      --muted: #9fb0c7;
+      --ok: #5be49b;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(242, 198, 109, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(56, 114, 189, 0.16), transparent 42%),
+        var(--bg);
+      color: var(--cream);
+      min-height: 100vh;
+      line-height: 1.45;
+      padding: 20px 16px 60px;
+    }
+
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    /* Top switcher */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      background: rgba(18, 27, 43, 0.85);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+    }
+    .brand h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+    }
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--gold);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--gold-border);
+      background: transparent;
+      color: var(--cream);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #0e1521;
+      border-color: var(--gold);
+    }
+    .tab-btn:hover:not(.active) { background: var(--gold-soft); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Grid for Wallet Demo */
+    .wallet-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 390px) 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .wallet-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Realistic Apple Wallet Pass */
+    .wallet-pass {
+      background: #0f1622;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1.5px solid rgba(242, 198, 109, 0.4);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      max-width: 390px;
+      margin: 0 auto;
+    }
+    .pass-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px 12px;
+    }
+    .pass-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pass-logo img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+    .pass-logo-text strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+    .pass-logo-text span {
+      font-size: 0.68rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+    .pass-header-right {
+      text-align: right;
+    }
+    .pass-header-right small {
+      display: block;
+      font-size: 0.64rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+    .pass-header-right strong {
+      font-size: 1.15rem;
+      color: var(--cream);
+    }
+
+    /* Strip photo with live stamps */
+    .pass-strip {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 375 / 154;
+      background: #090e17;
+      overflow: hidden;
+    }
+    .pass-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 10%;
+      display: block;
+      filter: contrast(1.06) saturate(1.1);
+    }
+    .pass-strip::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,15,24,0.12) 0%, rgba(10,15,24,0.18) 45%, rgba(10,15,24,0.88) 100%);
+    }
+    .stamp-bar {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(12, 18, 28, 0.82);
+      border: 1px solid rgba(242, 198, 109, 0.45);
+      backdrop-filter: blur(6px);
+    }
+    .stamps {
+      display: flex;
+      gap: 7px;
+    }
+    .stamp-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(242, 198, 109, 0.55);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .stamp-dot.filled {
+      background: var(--gold);
+      color: #0f1622;
+      border-color: var(--gold);
+      transform: scale(1.06);
+    }
+    .stamp-dot.free-ready {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #082014;
+    }
+    .stamp-label {
+      text-align: right;
+      font-size: 0.68rem;
+      line-height: 1.2;
+    }
+    .stamp-label strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    .pass-fields {
+      padding: 16px 18px 14px;
+      display: grid;
+      gap: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .field .val {
+      font-size: 0.96rem;
+      color: var(--cream);
+      font-weight: 500;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pass-nfc-footer {
+      margin: 4px 18px 18px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(242, 198, 109, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pass-nfc-footer small {
+      color: var(--muted);
+      font-size: 0.76rem;
+      display: block;
+    }
+    .pass-nfc-footer strong {
+      font-size: 0.85rem;
+      color: var(--cream);
+    }
+    .nfc-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Controls & Simulator Panel */
+    .card-box {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card-box h2 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--gold);
+    }
+    .card-box p.sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold { background: var(--gold); color: #0e1521; }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Lock screen iBeacon alert preview */
+    .lock-alert {
+      background: rgba(25, 37, 58, 0.92);
+      border: 1px solid rgba(242, 198, 109, 0.4);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .lock-alert img {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      flex-shrink: 0;
+    }
+    .lock-alert .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .lock-alert .msg {
+      font-size: 0.9rem;
+      color: var(--cream);
+    }
+
+    .tg-input {
+      width: 100%;
+      background: #0c1320;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      color: var(--cream);
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+    .tg-input:focus { outline: 2px solid var(--gold); border-color: transparent; }
+
+    /* Customer 3-Button NFC Hub (Built for Older Customers: Huge, High-Contrast) */
+    .nfc-phone-frame {
+      max-width: 430px;
+      margin: 0 auto;
+      background: #101826;
+      border-radius: 34px;
+      border: 2px solid rgba(242, 198, 109, 0.35);
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+    }
+    .nfc-hero {
+      position: relative;
+      height: 225px;
+      overflow: hidden;
+    }
+    .nfc-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 10%;
+    }
+    .nfc-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,16,26,0.15), rgba(16,24,38,0.96));
+    }
+    .nfc-hero-content {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 16px;
+      z-index: 2;
+    }
+    .nfc-hero-content h2 {
+      font-family: Georgia, serif;
+      font-size: 1.65rem;
+      line-height: 1.15;
+    }
+    .nfc-hero-content p {
+      color: var(--gold);
+      font-size: 0.95rem;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .lang-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      background: rgba(15, 22, 34, 0.82);
+      border: 1px solid var(--gold-border);
+      color: var(--cream);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nfc-buttons {
+      padding: 18px 18px 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .big-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      padding: 19px 18px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: #182336;
+      color: var(--cream);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .big-cta:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .big-cta.primary {
+      background: linear-gradient(135deg, #f5cc78, #dfa944);
+      color: #111824;
+      border-color: #f5cc78;
+    }
+    .big-cta .ico {
+      font-size: 1.9rem;
+      width: 44px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .big-cta strong {
+      display: block;
+      font-size: 1.16rem;
+      line-height: 1.2;
+    }
+    .big-cta span {
+      display: block;
+      font-size: 0.88rem;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+    .nfc-footer {
+      text-align: center;
+      padding: 0 18px 22px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Print cards gallery */
+    .print-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+    .print-card-wrap {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .print-card-wrap img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      margin-bottom: 14px;
+    }
+    .print-card-wrap h3 { font-size: 1rem; margin-bottom: 4px; color: var(--gold); }
+    .print-card-wrap p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .dl-link {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--gold);
+      color: #0f1622;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 14px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./assets/badge.png" alt="Turkish Bar Torino" />
+        <div>
+          <h1>TURKISH BAR TORINO</h1>
+          <p>Loyalty Card · iBeacon · NFC Hub Demo</p>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="wallet">Wallet &amp; iBeacon Demo</button>
+        <button class="tab-btn" data-tab="nfc">3-Button NFC Page</button>
+        <button class="tab-btn" data-tab="print">Physical NFC Card</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: Interactive Apple/Google Wallet Pass & Telegram AI Simulator -->
+    <section id="tab-wallet" class="panel active">
+      <div class="wallet-grid">
+        <div>
+          <div class="wallet-pass">
+            <div class="pass-header">
+              <div class="pass-logo">
+                <img src="./assets/badge.png" alt="TB" />
+                <div class="pass-logo-text">
+                  <strong>TURKISH BAR</strong>
+                  <span>TORINO · VIP CLUB</span>
+                </div>
+              </div>
+              <div class="pass-header-right">
+                <small>TIMBRI</small>
+                <strong id="header-stamps">3 / 5</strong>
+              </div>
+            </div>
+
+            <div class="pass-strip">
+              <img id="pass-photo" src="./assets/turkish-bar-night.jpg" alt="Turkish Bar Torino di sera" />
+              <div class="stamp-bar">
+                <div class="stamps" id="stamps-row"></div>
+                <div class="stamp-label">
+                  <strong id="stamp-status-title">Mancano 2 drink</strong>
+                  <span>6° drink gratis</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pass-fields">
+              <div class="field">
+                <label>OFFERTA DI OGGI</label>
+                <div class="val" id="pass-promo">Spritz €5 · Aperitivo sotto le lucine</div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label>DOVE SIAMO</label>
+                  <div class="val">Via Osasco 21a, Torino</div>
+                </div>
+                <div class="field">
+                  <label>ORARI</label>
+                  <div class="val">08:00 – 22:00</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pass-nfc-footer">
+              <div>
+                <strong>NFC Tap-to-Stamp Attivo</strong>
+                <small>Avvicina il telefono al banco · Socio #0001</small>
+              </div>
+              <span class="nfc-pill">))) NFC</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card-box">
+            <h2>1. Simula NFC Tap-to-Stamp (Demo per il titolare)</h2>
+            <p class="sub">Fai vedere al proprietario come si aggiorna la card in tempo reale quando un cliente prende un drink:</p>
+            <div class="btn-row">
+              <button class="btn btn-gold" id="btn-add-stamp">+1 Timbro Drink</button>
+              <button class="btn btn-ghost" id="btn-reset-stamp">Azzera (0/5)</button>
+              <button class="btn btn-ghost" id="btn-toggle-photo">Cambia foto: Sera / Giorno</button>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h2>2. Simula Telegram AI → Aggiorna iBeacon &amp; Card</h2>
+            <p class="sub">Scrivi come scriverebbe il barista su Telegram (es. <em>"stasera spritz a 4 euro e musica dal vivo fino alle 21"</em>):</p>
+            <input
+              id="tg-message"
+              class="tg-input"
+              type="text"
+              placeholder="Es: stasera 2x1 spritz fino alle 20 e patatine gratis..."
+            />
+            <div class="btn-row">
+              <button class="btn btn-gold" id="btn-tg-send">✨ Pubblica su Card &amp; iBeacon</button>
+              <button class="btn btn-ghost" id="btn-tg-preset1">Preset: Aperitivo</button>
+              <button class="btn btn-ghost" id="btn-tg-preset2">Preset: Tè Turco</button>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h2>3. Anteprima Notifica Lock Screen (quando passano vicino)</h2>
+            <p class="sub">Attivata dal Bluetooth iBeacon alla vetrina di Via Osasco 21a:</p>
+            <div class="lock-alert">
+              <img src="./assets/badge.png" alt="Turkish Bar" />
+              <div style="flex: 1;">
+                <div class="meta">
+                  <strong>TURKISH BAR TORINO</strong>
+                  <span>Vicino a te · ora</span>
+                </div>
+                <div class="msg" id="lock-msg">
+                  🍻 Sei vicino a Turkish Bar! Spritz €5 · Aperitivo sotto le lucine — ti mancano solo 2 timbri per un drink gratis!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Ultra-Simple 3-Button NFC Landing Page -->
+    <section id="tab-nfc" class="panel">
+      <div class="nfc-phone-frame">
+        <div class="nfc-hero">
+          <button class="lang-toggle" id="btn-lang">EN / IT</button>
+          <img src="./assets/turkish-bar-night.jpg" alt="Turkish Bar Torino" />
+          <div class="nfc-hero-content">
+            <h2>Turkish Bar Torino</h2>
+            <p id="nfc-sub">Via Osasco, 21a · Parco Braccini</p>
+          </div>
+        </div>
+
+        <div class="nfc-buttons">
+          <a class="big-cta" href="https://turkishbartorino.it/menu/" target="_blank" rel="noopener">
+            <span class="ico">🍽️</span>
+            <div>
+              <strong id="cta-menu-title">Guarda il Menu e Prezzi</strong>
+              <span id="cta-menu-sub">Caffè, tè turco, birre, spritz, cocktail e toast</span>
+            </div>
+          </a>
+
+          <a class="big-cta primary" href="#join-club" id="cta-join-btn">
+            <span class="ico">🍻</span>
+            <div>
+              <strong id="cta-club-title">Entra nel Club Aperitivo</strong>
+              <span id="cta-club-sub">Gratis · 5 drink = 1 gratis + offerte di oggi</span>
+            </div>
+          </a>
+
+          <a class="big-cta" href="https://turkishbartorino.it/recensione/" target="_blank" rel="noopener">
+            <span class="ico">⭐</span>
+            <div>
+              <strong id="cta-rev-title">Lascia una Recensione</strong>
+              <span id="cta-rev-sub">Ci vogliono 10 secondi su Google</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="nfc-footer" id="nfc-footer">
+          Tutti i giorni 08:00 – 22:00 · +39 391 493 0306
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Print-Ready Physical NFC VIP Card (Front & Back) -->
+    <section id="tab-print" class="panel">
+      <div class="print-grid">
+        <div class="print-card-wrap">
+          <img src="./print-card/turkish-bar-nfc-front.png" alt="Fronte NFC VIP Card Turkish Bar Torino" />
+          <h3>Fronte Card NFC (CR80 · 300 DPI)</h3>
+          <p>Foto reale del chiosco illuminato di sera con logo, simbolo contactless NFC e premio 5+1.</p>
+          <a class="dl-link" href="./print-card/turkish-bar-nfc-front.png" download>Scarica Fronte PNG</a>
+        </div>
+
+        <div class="print-card-wrap">
+          <img src="./print-card/turkish-bar-nfc-back.png" alt="Retro NFC VIP Card Turkish Bar Torino" />
+          <h3>Retro Card NFC (CR80 · 300 DPI)</h3>
+          <p>Area "Tocca qui con il telefono" ad alto contrasto, 3 passaggi chiarissimi e indirizzo Parco Braccini.</p>
+          <a class="dl-link" href="./print-card/turkish-bar-nfc-back.png" download>Scarica Retro PNG</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Interactive stamp simulator
+    let stamps = 3;
+    let isNight = true;
+    let currentPromo = "Spritz €5 · Aperitivo sotto le lucine";
+
+    function renderStamps() {
+      const row = document.getElementById("stamps-row");
+      const header = document.getElementById("header-stamps");
+      const title = document.getElementById("stamp-status-title");
+      row.innerHTML = "";
+      for (let i = 0; i < 5; i++) {
+        const dot = document.createElement("div");
+        dot.className = "stamp-dot";
+        if (stamps >= 5) {
+          dot.classList.add("free-ready");
+          dot.textContent = "✓";
+        } else if (i < stamps) {
+          dot.classList.add("filled");
+          dot.textContent = "✓";
+        } else {
+          dot.textContent = i === 4 ? "★" : String(i + 1);
+        }
+        row.appendChild(dot);
+      }
+      header.textContent = stamps >= 5 ? "FREE!" : `${stamps} / 5`;
+      if (stamps >= 5) {
+        title.textContent = "🎉 DRINK GRATIS PRONTO!";
+      } else {
+        const left = 5 - stamps;
+        title.textContent = left === 1 ? "Manca solo 1 drink!" : `Mancano ${left} drink`;
+      }
+      updateLockAlert();
+    }
+
+    function updateLockAlert() {
+      const left = Math.max(0, 5 - stamps);
+      const tail = left === 0
+        ? "Il tuo drink GRATIS è pronto al banco!"
+        : left === 1
+          ? "Ti manca solo 1 timbro per un drink gratis!"
+          : `Ti mancano ${left} timbri per un drink gratis!`;
+      document.getElementById("lock-msg").textContent =
+        `🍻 Sei vicino a Turkish Bar! ${currentPromo} — ${tail}`;
+    }
+
+    document.getElementById("btn-add-stamp").addEventListener("click", () => {
+      stamps = stamps >= 5 ? 0 : stamps + 1;
+      renderStamps();
+    });
+
+    document.getElementById("btn-reset-stamp").addEventListener("click", () => {
+      stamps = 0;
+      renderStamps();
+    });
+
+    document.getElementById("btn-toggle-photo").addEventListener("click", () => {
+      isNight = !isNight;
+      document.getElementById("pass-photo").src = isNight
+        ? "./assets/turkish-bar-night.jpg"
+        : "./assets/turkish-bar-day.jpg";
+    });
+
+    function polishPromo(raw) {
+      const clean = raw.trim();
+      if (!clean) return currentPromo;
+      // Simple local formatter mimicking the AI rewrite
+      const cap = clean.charAt(0).toUpperCase() + clean.slice(1);
+      return cap.length > 72 ? cap.slice(0, 69) + "..." : cap;
+    }
+
+    document.getElementById("btn-tg-send").addEventListener("click", () => {
+      const input = document.getElementById("tg-message");
+      if (!input.value.trim()) return;
+      currentPromo = polishPromo(input.value);
+      document.getElementById("pass-promo").textContent = currentPromo;
+      updateLockAlert();
+    });
+
+    document.getElementById("btn-tg-preset1").addEventListener("click", () => {
+      currentPromo = "Aperitivo 17–21: 2x1 Spritz & stuzzichini al tavolo!";
+      document.getElementById("pass-promo").textContent = currentPromo;
+      document.getElementById("tg-message").value = currentPromo;
+      updateLockAlert();
+    });
+
+    document.getElementById("btn-tg-preset2").addEventListener("click", () => {
+      currentPromo = "Pomeriggio al parco: Tè turco caldo + biscotti €3!";
+      document.getElementById("pass-promo").textContent = currentPromo;
+      document.getElementById("tg-message").value = currentPromo;
+      updateLockAlert();
+    });
+
+    // Clicking Join Club in NFC demo jumps to the Wallet Pass demo tab
+    document.getElementById("cta-join-btn").addEventListener("click", (e) => {
+      e.preventDefault();
+      document.querySelector('.tab-btn[data-tab="wallet"]').click();
+    });
+
+    // Language toggle on 3-button NFC page
+    let lang = "it";
+    const copy = {
+      it: {
+        sub: "Via Osasco, 21a · Parco Braccini",
+        menuTitle: "Guarda il Menu e Prezzi",
+        menuSub: "Caffè, tè turco, birre, spritz, cocktail e toast",
+        clubTitle: "Entra nel Club Aperitivo",
+        clubSub: "Gratis · 5 drink = 1 gratis + offerte di oggi",
+        revTitle: "Lascia una Recensione",
+        revSub: "Ci vogliono 10 secondi su Google",
+        footer: "Tutti i giorni 08:00 – 22:00 · +39 391 493 0306",
+      },
+      en: {
+        sub: "Via Osasco, 21a · Parco Braccini, Turin",
+        menuTitle: "View Menu & Prices",
+        menuSub: "Coffee, Turkish tea, beer, spritz, cocktails & toasties",
+        clubTitle: "Join the Happy Hour Club",
+        clubSub: "Free · Buy 5 drinks, get 1 free + today's deals",
+        revTitle: "Leave Us a Review",
+        revSub: "Takes 10 seconds on Google",
+        footer: "Open every day 08:00 – 22:00 · +39 391 493 0306",
+      },
+    };
+    document.getElementById("btn-lang").addEventListener("click", () => {
+      lang = lang === "it" ? "en" : "it";
+      const c = copy[lang];
+      document.getElementById("nfc-sub").textContent = c.sub;
+      document.getElementById("cta-menu-title").textContent = c.menuTitle;
+      document.getElementById("cta-menu-sub").textContent = c.menuSub;
+      document.getElementById("cta-club-title").textContent = c.clubTitle;
+      document.getElementById("cta-club-sub").textContent = c.clubSub;
+      document.getElementById("cta-rev-title").textContent = c.revTitle;
+      document.getElementById("cta-rev-sub").textContent = c.revSub;
+      document.getElementById("nfc-footer").textContent = c.footer;
+    });
+
+    renderStamps();
+  </script>
+</body>
+</html>

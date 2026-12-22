@@ -1,0 +1,89 @@
+{
+  "formatVersion": 1,
+  "passTypeIdentifier": "pass.it.turkishbartorino.loyalty",
+  "serialNumber": "TBT-VIP-0001",
+  "teamIdentifier": "REPLACE_WITH_APPLE_TEAM_ID",
+  "organizationName": "Turkish Bar Torino",
+  "description": "Turkish Bar Torino — Club Aperitivo & Caffè (5 Drink = 1 Gratis)",
+  "logoText": "",
+  "foregroundColor": "rgb(249, 245, 236)",
+  "backgroundColor": "rgb(15, 22, 34)",
+  "labelColor": "rgb(242, 198, 109)",
+  "maxDistance": 120,
+  "locations": [
+    {
+      "latitude": 45.0603,
+      "longitude": 7.6445,
+      "relevantText": "🍻 Sei vicino a Turkish Bar! Happy Hour e offerte di oggi ti aspettano."
+    }
+  ],
+  "beacons": [
+    {
+      "proximityUUID": "E2C56DB5-DFFB-48D2-B060-D0F5A71096E0",
+      "major": 1,
+      "minor": 1,
+      "relevantText": "🍻 Aperitivo da Turkish Bar! Mostra questa card al banco per le offerte di oggi."
+    }
+  ],
+  "storeCard": {
+    "headerFields": [
+      {
+        "key": "stamps",
+        "label": "TIMBRI",
+        "value": "3 / 5"
+      }
+    ],
+    "primaryFields": [
+      {
+        "key": "reward",
+        "label": "CLUB APERITIVO",
+        "value": "6° Drink Gratis"
+      }
+    ],
+    "secondaryFields": [
+      {
+        "key": "promo",
+        "label": "OFFERTA DI OGGI",
+        "value": "Spritz €5 · Aperitivo sotto le lucine",
+        "changeMessage": "Nuova offerta Turkish Bar: %@"
+      }
+    ],
+    "auxiliaryFields": [
+      {
+        "key": "hours",
+        "label": "ORARI",
+        "value": "Tutti i giorni 08:00–22:00"
+      },
+      {
+        "key": "location",
+        "label": "DOVE",
+        "value": "Via Osasco 21a, Torino"
+      }
+    ],
+    "backFields": [
+      {
+        "key": "howItWorks",
+        "label": "Come funziona la Card",
+        "value": "Mostra questa card al bancone a ogni caffè, tè turco, birra, spritz o cocktail. Ogni 5 timbri, il 6° drink lo offriamo noi!"
+      },
+      {
+        "key": "address",
+        "label": "Indirizzo",
+        "value": "Turkish Bar Torino\nVia Osasco, 21a (Parco Braccini)\n10141 Torino TO, Italia"
+      },
+      {
+        "key": "contact",
+        "label": "Contatti e Menu",
+        "value": "Telefono / WhatsApp: +39 391 493 0306\nSito e Menu: https://turkishbartorino.it"
+      }
+    ]
+  },
+  "barcodes": [
+    {
+      "format": "PKBarcodeFormatQR",
+      "message": "TBT-VIP-0001",
+      "messageEncoding": "iso-8859-1",
+      "altText": "Socio VIP #0001"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "torino-agency-growth-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Torino high-LTV no-website business lead finder & 6-in-1 agency outreach engine",
+  "scripts": {
+    "gmaps:plan": "node scripts/google_places_torino.mjs --plan",
+    "gmaps:fetch": "node scripts/google_places_torino.mjs",
+    "osm:city": "node scripts/osm_torino_finder.mjs --scope=city",
+    "osm:metro": "node scripts/osm_torino_finder.mjs --scope=metro",
+    "outreach:preview": "node scripts/mail_merge_preview.mjs --limit=5",
+    "outreach:export": "node scripts/mail_merge_preview.mjs --export=outreach/generated_drafts.json"
+  }
+}
